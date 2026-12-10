@@ -3,8 +3,8 @@
   "use strict";
   const AUTH0_DOMAIN = "dev-ge3kqtml77xmhrw3.us.auth0.com";
   const AUTH0_CLIENT_ID = "bietpG3tFYtpKNSaOAaXEIXKdZlJOSK0";
-  const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+  const SUPABASE_URL = "https://fpwmzcojnnbckjwogrsh.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pnWi5-f5Zyav_07M4zpYEg_a3v9Zwxu";
   const ROLE_CLAIM = "https://arpit-communication.app/roles";
   const $ = (id) => document.getElementById(id);
   const statuses = {received:"Received",reviewing:"Under review",documents_required:"Documents required",in_progress:"In progress",completed:"Completed",rejected:"Rejected"};
