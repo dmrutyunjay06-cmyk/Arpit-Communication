@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dmrutyunjay06-cmyk.github.io/Arpit-Communication/sitemap.xml
