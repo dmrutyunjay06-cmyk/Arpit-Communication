@@ -10,9 +10,7 @@ This is a static GitHub Pages website. It does not use Cloudflare Pages, Workers
 - GitHub Pages: serves the existing website.
 
 ## 1. Create Supabase project
-Create a project at https://supabase.com/dashboard. In Project Settings → API, copy the Project URL and Publishable key (or legacy anon key). Add them to auth0-client.js:
-- SUPABASE_URL
-- SUPABASE_PUBLISHABLE_KEY
+Create a project at https://supabase.com/dashboard. In Project Settings → API, copy the Project URL and Publishable key (or legacy anon key). The project URL and publishable key you supplied have already been added to `auth0-client.js` on the feature branch.
 
 These are public browser configuration values. Never put a Supabase secret/service-role key in this repository or browser.
 
