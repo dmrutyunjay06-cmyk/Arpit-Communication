@@ -102,7 +102,7 @@
   };
   document.addEventListener("click",e=>{
     const id=e.target.id;
-    if(id==="account-btn"){if(auth0&&auth0.isAuthenticated())openDashboard();else login();}
+    if(id==="account-btn"){if(auth0)auth0.isAuthenticated().then(ok=>ok?openDashboard():login());else login();}
     if(id==="order-from-service")window.ACServiceOrder($("dt").textContent);
     if(id==="welcome-login"){$("welcome-dialog").close();login();}
     if(id==="welcome-close")$("welcome-dialog").close();
