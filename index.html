@@ -289,7 +289,7 @@ $("pf").addEventListener("submit",function(e){
  };
  r.readAsDataURL(f);
 });
-var UPI_ID="", UPI_NAME="Arpit Communication"; // put the shop UPI ID here, for example shopname@oksbi
+var UPI_ID="7077630139-2@axl", UPI_NAME="Arpit Communication"; // put the shop UPI ID here, for example shopname@oksbi
 var UPI_OK=/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(UPI_ID);
 function upd(){
  var a=parseFloat(String($("pamt").value).replace(/,/g,"")),ok=UPI_OK&&a>=1&&a<=100000,t=$("pnote").value.trim(),go_=$("paygo"),q=$("payqr");
