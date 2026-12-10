@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arpit-communication.pages.dev/sitemap.xml
