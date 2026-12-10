@@ -8,7 +8,7 @@
   const ROLE_CLAIM = "https://arpit-communication.app/roles";
   const $ = (id) => document.getElementById(id);
   const statuses = {received:"Received",reviewing:"Under review",documents_required:"Documents required",in_progress:"In progress",completed:"Completed",rejected:"Rejected"};
-  let auth0 = null, supabase = null, currentService = "", busy = false;
+  let auth0 = null, supabase = null, currentService = "", busy = false, setupPromise = null;
   const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const say = (el, msg) => { if (el) el.textContent = msg; };
   const configured = () => !SUPABASE_URL.includes("YOUR_PROJECT_REF") && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
@@ -44,8 +44,13 @@
     $("admin-link").hidden = true; $("logout-btn").hidden = true; $("signup-btn").hidden = false;
     say($("auth-status"), "Sign in to submit service requests and view your orders.");
   }
+  function startSetup() {
+    if (!setupPromise) setupPromise = setup();
+    return setupPromise;
+  }
   async function login(hint) {
-    if (!auth0) throw new Error("Login is still loading. Please try again.");
+    await startSetup();
+    if (!auth0) throw new Error("Login could not initialize. Check the status message and refresh the page.");
     await auth0.loginWithRedirect({authorizationParams:{redirect_uri:location.origin+location.pathname,...(hint?{screen_hint:hint}:{})}});
   }
   async function logout() { if (auth0) await auth0.logout({logoutParams:{returnTo:location.origin+location.pathname}}); }
@@ -136,5 +141,6 @@
       alert(e.message||"Could not submit your request.");
     }finally{busy=false;btn.disabled=false;btn.textContent="Submit service request";}
   });
-  document.addEventListener("DOMContentLoaded",setup);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startSetup, {once:true});
+  else startSetup();
 })();
