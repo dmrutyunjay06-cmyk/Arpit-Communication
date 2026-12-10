@@ -99,8 +99,19 @@ dialog li{padding:7px 0 7px 28px;position:relative;font-size:14px}
 dialog li::before{content:"";position:absolute;left:2px;top:10px;width:14px;height:14px;border:2px solid var(--sage);border-radius:4px}
 dialog .row{margin-top:6px}
 .x{background:var(--bg);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px}
+form.box{display:grid;gap:14px;align-content:start}
+.fl{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--ink)}
+.fl .search{padding:12px 14px;font-weight:400}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pmsg{margin:0;font-size:13px;font-weight:600;line-height:1.6}
+#pmsg .b{margin-top:8px;background:var(--sage);color:#fff}
+.how{display:grid;gap:14px;margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;padding-left:38px;position:relative;color:var(--mute);font-size:14px}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+.how b{color:var(--ink);display:block}
+button[disabled]{opacity:.6;cursor:wait}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.orb{display:none}.hero{padding:34px 26px;border-radius:26px}.trust{grid-template-columns:1fr;gap:14px}.trust div{border:0}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.call{display:none}.sh h2{font-size:24px}.band{padding:20px}}
+@media(max-width:600px){.fg{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.call{display:none}.sh h2{font-size:24px}.band{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -110,7 +121,7 @@ dialog .row{margin-top:6px}
   <button class="brand" data-go="home" aria-label="Arpit Communication home"><span class="mark">AC</span><span><span class="bn" style="display:block;line-height:1.3">ARPIT COMMUNICATION</span><span class="bs">DIGITAL SEVA KENDRA</span></span></button>
   <div class="acts"><a class="pill call" href="tel:+917077630139" aria-label="Call +91-7077630139">📞<span><small>CALL THE SHOP</small><b>+91-7077630139</b></span></a><a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/917077630139">💬 WhatsApp</a></div>
  </div>
- <nav><button data-go="home">Home</button><button data-go="services">Services</button><button data-go="visit">Visit us</button></nav>
+ <nav><button data-go="home">Home</button><button data-go="services">Services</button><button data-go="print">Upload &amp; print</button><button data-go="visit">Visit us</button></nav>
 </div></header>
 
 <main>
@@ -124,6 +135,7 @@ dialog .row{margin-top:6px}
  <div class="trust"><div><i>🤝</i><span><b>Personal assistance</b><small>Friendly help at the counter</small></span></div><div><i>📋</i><span><b>Know what to bring</b><small>Check a service guide first</small></span></div><div><i>📍</i><span><b>Local shop</b><small>Find us in Mitrapur</small></span></div></div>
  <div class="sh"><div><div class="eb">Start here</div><h2>Popular services</h2></div><button data-go="services">View all <span class="n">19</span> →</button></div>
  <div class="grid" id="pop"></div>
+ <div class="band" style="background:var(--card);border:1px solid var(--line);margin-bottom:0"><div><div class="eb">Upload &amp; print</div><h2>Send your file, collect your printout.</h2><p>Upload from your phone and skip the wait at the counter.</p></div><button class="b g" data-go="print">Upload a file →</button></div>
  <div class="band"><div><div class="eb">Visit Arpit Communication</div><h2>Help is just around the corner.</h2><p>Kulhapal, Kansa, Mitrapur, Baleshwar, Odisha</p><b>Monday to Sunday, 9 AM to 8 PM</b></div><a class="b g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Arpit+Communication+Kulhapal+Kansa+Mitrapur+Baleshwar+Odisha">◆ Open in Google Maps</a></div>
  <div class="note">ⓘ <span>Requirements, eligibility, service availability and charges can vary. Check the current details for your service before submitting a form or making a payment.</span></div>
 </div></section>
@@ -137,6 +149,27 @@ dialog .row{margin-top:6px}
  <div class="meta"><b><span id="cnt"></span> services</b><span>Select a service for its preparation guide</span></div>
  <div class="grid" id="all"></div>
  <div class="note" style="margin-top:22px">ⓘ <span>Requirements, eligibility, availability and charges can vary by service. Confirm the current details before submitting a form or making a payment.</span></div>
+</div></section>
+
+<section id="print" class="pg" hidden><div class="w">
+ <div class="eb">Upload &amp; print</div>
+ <h1>Send your file. We print it.</h1>
+ <p>Upload a PDF, photo or document, choose how you want it printed, and collect it at the shop. You pay when you collect.</p>
+ <div class="two">
+  <form class="box" id="pf" novalidate>
+   <label class="fl">Your file (PDF, photo or Word, up to 8 MB)<input class="search" type="file" id="pfile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"></label>
+   <div class="fg"><label class="fl">Your name<input class="search" id="pn" autocomplete="name"></label><label class="fl">Mobile number<input class="search" id="pm" inputmode="numeric" maxlength="10" autocomplete="tel"></label></div>
+   <div class="fg"><label class="fl">Copies<input class="search" id="pc" type="number" min="1" max="100" value="1"></label><label class="fl">Paper<select class="search" id="pp"><option>A4</option><option>A3</option><option>Photo paper</option></select></label></div>
+   <div class="fg"><label class="fl">Colour<select class="search" id="pcol"><option>Black &amp; white</option><option>Colour</option></select></label><label class="fl">Sides<select class="search" id="ps"><option>Single side</option><option>Both sides</option></select></label></div>
+   <label class="fl">Notes (optional)<input class="search" id="pt" placeholder="For example: pages 1 to 3 only"></label>
+   <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+   <button class="b g" id="pgo" type="submit" style="justify-content:center">Send for printing</button>
+   <p id="pmsg" role="status"></p>
+  </form>
+  <div class="box"><div class="eb">How it works</div><h3>Three simple steps</h3>
+   <ol class="how"><li><b>Upload</b>Choose your file and how you want it printed.</li><li><b>We print it</b>The shop gets your file and prepares the printout.</li><li><b>Collect and pay</b>Come to the shop with your order number.</li></ol>
+   <p class="note" style="background:none;padding:14px 0 0;margin:0">Your file goes only to the shop, for printing. For very large files, send them on WhatsApp instead.</p></div>
+ </div>
 </div></section>
 
 <section id="visit" class="pg" hidden><div class="w">
@@ -158,7 +191,7 @@ dialog .row{margin-top:6px}
 </main>
 <footer><b>ARPIT COMMUNICATION</b>Digital Seva Kendra · Kulhapal, Kansa, Mitrapur, Baleshwar, Odisha · +91-7077630139</footer>
 
-<dialog id="dlg"><div class="eb" id="dc"></div><h3 id="dt"></h3><p id="dd" style="margin:0;color:var(--mute)"></p><b style="display:block;margin-top:14px">What to bring</b><ul id="dl"></ul><p style="font-size:12px;color:var(--mute);margin:0 0 12px">Usual documents. Needs can differ, so confirm with the shop before you come.</p><div class="row"><a class="b g" id="dw" target="_blank" rel="noopener">💬 Ask on WhatsApp</a><button class="x" id="dx">Close</button></div></dialog>
+<dialog id="dlg"><div class="eb" id="dc"></div><h3 id="dt"></h3><p id="dd" style="margin:0;color:var(--mute)"></p><b style="display:block;margin-top:14px">What to bring</b><ul id="dl"></ul><p style="font-size:12px;color:var(--mute);margin:0 0 12px">Usual documents. Needs can differ, so confirm with the shop before you come.</p><div class="row"><a class="b g" id="dw" target="_blank" rel="noopener">💬 Ask on WhatsApp</a><button class="b g" id="dp" data-go="print" hidden>⬆ Upload a file to print</button><button class="x" id="dx">Close</button></div></dialog>
 
 <script>
 var D={aad:"Aadhaar card",ph:"Passport-size photo",mob:"Mobile number (linked to Aadhaar if possible)",bank:"Bank passbook",addr:"Address proof",age:"Date-of-birth / age proof",ration:"Ration card",sign:"Signature",marks:"Mark sheets and certificates",caste:"Caste certificate (if any)",inc:"Income certificate",land:"Land record (khatian)",mail:"Email ID",id:"Photo ID",card:"Bank card or passbook, and mobile linked to the account",tc:"Transfer certificate (TC)",none:"Nothing special. Just come in.",num:"Mobile number or DTH customer ID",plot:"Plot / khatian details and earlier receipt",trav:"Passenger names, ages, travel date and photo ID",file:"Photos or files on your phone / pen drive",note:"A notebook and pen"};
@@ -188,16 +221,42 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function card(s,i){var c=C[s[0]];return '<button class="card" data-i="'+i+'"><span class="ic" style="background:'+c[1]+'">'+s[1]+'</span><span><h3>'+esc(s[2])+'</h3><p>'+esc(s[3])+'</p><span class="cat" style="color:'+c[2]+'">'+c[0]+'</span></span><em>›</em></button>'}
 function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(function(s,i){if(cat!=="all"&&s[0]!==cat)return;if(q&&(s[2]+" "+s[3]).toLowerCase().indexOf(q)<0)return;n++;h+=card(s,i)});$("all").innerHTML=h||'<div class="empty">No service found. Try another word, or WhatsApp us and ask.</div>';$("cnt").textContent=n}
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
-function show(v){if(!$(v))v="home";["home","services","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
+function show(v){if(!$(v))v="home";["home","services","print","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
 function go(v){location.hash=v==="home"?"":v;show(v)}
-function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dl").innerHTML=s[4].map(function(k){return"<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dlg").showModal()}
-document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}var c=e.target.closest("[data-i]");if(c){open_(+c.dataset.i);return}var h=e.target.closest("[data-c]");if(h){cat=h.dataset.c;chips();list()}});
+function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dl").innerHTML=s[4].map(function(k){return"<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==17;$("dlg").showModal()}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){if($("dlg").open)$("dlg").close();go(g.dataset.go);return}var c=e.target.closest("[data-i]");if(c){open_(+c.dataset.i);return}var h=e.target.closest("[data-c]");if(h){cat=h.dataset.c;chips();list()}});
 $("dx").onclick=function(){$("dlg").close()};
 $("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 $("q").addEventListener("input",list);
 document.querySelectorAll(".n").forEach(function(n){n.textContent=S.length});
 $("pop").innerHTML=[0,1,2].map(function(i){return card(S[i],i)}).join("");
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+var PRINT_URL=""; // paste your Google Apps Script web app URL here (see setup steps)
+function pm(h,ok){var m=$("pmsg");m.innerHTML=h;m.style.color=ok?"var(--sage)":"var(--brick)"}
+$("pf").addEventListener("submit",function(e){
+ e.preventDefault();
+ var f=$("pfile").files[0],n=$("pn").value.trim(),m=$("pm").value.trim();
+ if(!f)return pm("Please choose a file.");
+ if(f.size>8*1024*1024)return pm("This file is over 8 MB. Please send it on WhatsApp instead.");
+ if(!n||!/^[0-9]{10}$/.test(m))return pm("Please enter your name and a 10-digit mobile number.");
+ var o={name:n,mobile:m,copies:Math.min(100,Math.max(1,parseInt($("pc").value,10)||1)),paper:$("pp").value,colour:$("pcol").value,sides:$("ps").value,notes:$("pt").value.trim().slice(0,200)};
+ var line="Name: "+n+", mobile: "+m+", "+o.copies+" copies, "+o.paper+", "+o.colour+", "+o.sides+(o.notes?", notes: "+o.notes:"");
+ var wa=function(t){return "https://wa.me/917077630139?text="+encodeURIComponent(t)};
+ if(!PRINT_URL){window.open(wa("Print order. "+line+". I am sending my file ("+f.name+") in this chat."),"_blank");return pm("WhatsApp opened. Attach your file in the chat and send it.",1)}
+ if($("hp").value)return;
+ var btn=$("pgo");btn.disabled=true;btn.textContent="Sending…";pm("Uploading your file. Please wait.",1);
+ var fail=function(){btn.disabled=false;btn.textContent="Send for printing";pm('Sorry, the upload did not work. Please <a href="'+wa("Print order. "+line+". Sending my file here.")+'" target="_blank" rel="noopener"><u>send it on WhatsApp</u></a> instead.')};
+ var r=new FileReader();r.onerror=fail;
+ r.onload=function(){
+  o.fileName=f.name;o.type=f.type;o.data=String(r.result).split(",")[1];
+  fetch(PRINT_URL,{method:"POST",body:JSON.stringify(o)}).then(function(x){return x.json()}).then(function(j){
+   if(!j.ok)throw 0;
+   btn.disabled=false;btn.textContent="Send for printing";$("pf").reset();
+   pm('Sent! Your order number is <b>'+j.id+'</b>. Collect your printout at the shop and pay there.<br><a class="b" target="_blank" rel="noopener" href="'+wa("Hello, I sent print order "+j.id+". "+line)+'">💬 Tell the shop on WhatsApp</a>',1)
+  }).catch(fail)
+ };
+ r.readAsDataURL(f);
+});
 chips();list();show(location.hash.slice(1));
 </script>
 </body>
