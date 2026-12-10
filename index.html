@@ -263,7 +263,7 @@ $("q").addEventListener("input",list);
 document.querySelectorAll(".n").forEach(function(n){n.textContent=S.length});
 $("pop").innerHTML=[0,1,2].map(function(i){return card(S[i],i)}).join("");
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
-var PRINT_URL=""; // paste your Google Apps Script web app URL here (see setup steps)
+var PRINT_URL="https://script.google.com/macros/s/AKfycbzZ1GPae8NcPqLU0cPY5nrQObBTg0EScTsylkPoYQECgK3-Y1cxddh7tU7c8zfqOEfLrA/exec"; // paste your Google Apps Script web app URL here (see setup steps)
 function pm(h,ok){var m=$("pmsg");m.innerHTML=h;m.style.color=ok?"var(--sage)":"var(--brick)"}
 $("pf").addEventListener("submit",function(e){
  e.preventDefault();
