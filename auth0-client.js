@@ -37,7 +37,7 @@ function renderOrders(orders,admin){
  box.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.save,status=box.querySelector('[data-status="'+id+'"]').value;b.disabled=true;try{await api("/api/admin/orders",{method:"PATCH",body:JSON.stringify({id,status})});await openDashboard()}catch(e){alert(e.message)}finally{b.disabled=false}});
 }
 async function downloadDocs(orderId){
- try{const data=await api("/api/admin/orders");const order=data.orders.find(o=>o.id===orderId);if(!order)throw new Error("Order not found");const ids=await api("/api/admin/documents?orderId="+encodeURIComponent(orderId));if(!ids.documents.length){alert("No documents uploaded.");return}for(const d of ids.documents){const t=await token();const r=await fetch("/api/documents?id="+encodeURIComponent(d.id),{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Could not download "+d.name);const a=document.createElement("a"),u=URL.createObjectURL(await r.blob());a.href=u;a.download=d.name;a.click();URL.revokeObjectURL(u)}}catch(e){alert(e.message)}
+ try{const data=await api("/api/admin/orders");const order=data.orders.find(o=>o.id===orderId);if(!order)throw new Error("Order not found");const ids=await api("/api/order-documents?orderId="+encodeURIComponent(orderId));if(!ids.documents.length){alert("No documents uploaded.");return}for(const d of ids.documents){const t=await token();const r=await fetch("/api/documents?id="+encodeURIComponent(d.id),{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Could not download "+d.name);const a=document.createElement("a"),u=URL.createObjectURL(await r.blob());a.href=u;a.download=d.name;a.click();URL.revokeObjectURL(u)}}catch(e){alert(e.message)}
 }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 window.ACServiceOrder=async function(service){
@@ -46,6 +46,10 @@ window.ACServiceOrder=async function(service){
  $("order-service").textContent=service;$("service-order-form").reset();$("order-files").value="";$("order-dialog").showModal();
 };
 document.addEventListener("click",e=>{
+ if(e.target.id==="account-btn")openDashboard();
+ if(e.target.id==="order-from-service")window.ACServiceOrder(document.getElementById("dt").textContent);
+ if(e.target.id==="welcome-login"){$("welcome-dialog").close();login()}
+ if(e.target.id==="welcome-close")$("welcome-dialog").close();
  if(e.target.id==="account-close")$("account-dialog").close();
  if(e.target.id==="order-close")$("order-dialog").close();
  if(e.target.id==="logout-btn")logout();
