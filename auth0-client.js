@@ -16,14 +16,14 @@ async function setup(){
   if(await auth0.isAuthenticated())await signedIn();else signedOut();
  }catch(e){say($("auth-status"),e.message||"Login setup failed.");}
 }
-function signedOut(){ $("account-btn").textContent="Customer login";$("account-btn").onclick=login; }
+function signedOut(){ $("account-btn").textContent="Customer login"; }
 async function login(){await auth0.loginWithRedirect({authorizationParams:{redirect_uri:location.origin+location.pathname,audience:AUTH0_AUDIENCE,screen_hint:"login"}})}
 async function signup(){await auth0.loginWithRedirect({authorizationParams:{redirect_uri:location.origin+location.pathname,audience:AUTH0_AUDIENCE,screen_hint:"signup"}})}
 async function logout(){await auth0.logout({logoutParams:{returnTo:location.origin+location.pathname}})}
 async function token(){if(!auth0||!(await auth0.isAuthenticated())){await login();throw new Error("Please sign in.");}return auth0.getTokenSilently({authorizationParams:{audience:AUTH0_AUDIENCE}})}
 async function api(url,opts={}){const t=await token();const h=new Headers(opts.headers||{});h.set("Authorization","Bearer "+t);if(opts.body&&!(opts.body instanceof FormData))h.set("Content-Type","application/json");const r=await fetch(url,{...opts,headers:h});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed ("+r.status+")");return j}
 async function signedIn(){
- $("account-btn").textContent="My account";$("account-btn").onclick=openDashboard;
+ $("account-btn").textContent="My account";
  try{const me=await api("/api/me");$("auth-status").textContent="Signed in as "+(me.user.name||me.user.email);$("admin-link").hidden=!me.user.isAdmin;}catch(e){say($("auth-status"),e.message)}
 }
 window.ACAuth={login,signup,logout,api,token,openDashboard};
@@ -37,7 +37,7 @@ function renderOrders(orders,admin){
  box.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.save,status=box.querySelector('[data-status="'+id+'"]').value;b.disabled=true;try{await api("/api/admin/orders",{method:"PATCH",body:JSON.stringify({id,status})});await openDashboard()}catch(e){alert(e.message)}finally{b.disabled=false}});
 }
 async function downloadDocs(orderId){
- try{const data=await api("/api/admin/orders");const order=data.orders.find(o=>o.id===orderId);if(!order)throw new Error("Order not found");const ids=await api("/api/order-documents?orderId="+encodeURIComponent(orderId));if(!ids.documents.length){alert("No documents uploaded.");return}for(const d of ids.documents){const t=await token();const r=await fetch("/api/documents?id="+encodeURIComponent(d.id),{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Could not download "+d.name);const a=document.createElement("a"),u=URL.createObjectURL(await r.blob());a.href=u;a.download=d.name;a.click();URL.revokeObjectURL(u)}}catch(e){alert(e.message)}
+ try{const ids=await api("/api/order-documents?orderId="+encodeURIComponent(orderId));if(!ids.documents.length){alert("No documents uploaded.");return}for(const d of ids.documents){const t=await token();const r=await fetch("/api/documents?id="+encodeURIComponent(d.id),{headers:{Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Could not download "+d.name);const a=document.createElement("a"),u=URL.createObjectURL(await r.blob());a.href=u;a.download=d.name;a.click();URL.revokeObjectURL(u)}}catch(e){alert(e.message)}
 }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 window.ACServiceOrder=async function(service){
