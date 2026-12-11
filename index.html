@@ -423,11 +423,19 @@ chips();list();show(location.hash.slice(1));
 <script src="https://cdn.auth0.com/js/auth0-spa-js/2.2/auth0-spa-js.production.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="auth0-client.js" defer></script><script>window.addEventListener("load",function(){try{if(!sessionStorage.getItem("ac-welcome-seen")){document.getElementById("welcome-dialog").showModal();sessionStorage.setItem("ac-welcome-seen","1")}}catch(e){}});</script>
 <script>
 (function(){
- var installButton=document.getElementById("install-app"),promptEvent=null;
- window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptEvent=e;if(installButton)installButton.hidden=false;});
- if(installButton)installButton.addEventListener("click",async function(){if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installButton.hidden=true;});
- window.addEventListener("appinstalled",function(){if(installButton)installButton.hidden=true;});
- if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("App install support unavailable",e);});});}
+ var installButton=document.getElementById("install-app"),installHelp=document.getElementById("install-help"),promptEvent=null;
+ if(installButton)installButton.hidden=false;
+ function installMessage(message){if(installHelp)installHelp.textContent=message;}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptEvent=e;if(installButton){installButton.hidden=false;installButton.textContent="⬇ Install App";}installMessage("Tap Install App and confirm the install prompt.");});
+ if(installButton)installButton.addEventListener("click",async function(){
+   if(!promptEvent){installMessage(/Android/i.test(navigator.userAgent)?"To install: open this website in Chrome, tap ⋮ menu, then choose Install app (or Add to Home screen). If that option is missing, update Chrome and reopen the site using HTTPS.":"Install is not available in this browser yet. Open this site in Chrome or Edge and use the browser menu > Install app.");return;}
+   installButton.disabled=true;
+   try{promptEvent.prompt();var choice=await promptEvent.userChoice;if(choice&&choice.outcome==="accepted")installMessage("App installation started. Check your home screen.");else installMessage("Installation was cancelled. Tap Install App to try again.");}
+   catch(err){installMessage("Install prompt could not open. Use Chrome menu ⋮ > Install app / Add to Home screen.");}
+   finally{promptEvent=null;installButton.disabled=false;}
+ });
+ window.addEventListener("appinstalled",function(){if(installButton)installButton.hidden=true;installMessage("Arpit Communication app is installed on your device.");});
+ if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(){installMessage("Ready. If the install prompt does not appear, use Chrome menu ⋮ > Install app / Add to Home screen.");}).catch(function(e){installMessage("App setup could not start. Refresh the page and try again.");console.warn("App install support unavailable",e);});});}
 })();
 </script></body>
 </html>
