@@ -377,8 +377,11 @@ $("pamt").addEventListener("input",upd);$("pnote").addEventListener("input",upd)
 $("paycp").onclick=function(){var b=this;try{navigator.clipboard.writeText(UPI_ID).then(function(){b.textContent="Copied"})}catch(e){b.textContent=UPI_ID}};
 upd();
 var T=[
-["Photocopy & printing",[["Black & white xerox (single side)","₹2"],["Black & white xerox (both sides)","₹3"],["Colour xerox","₹5"],["Colour print","₹10"],["Document scan","₹5"],["PDF merge / split","₹20 & above"]]],
-["Photo & lamination",[["Passport photo (8 copies)","₹30"],["Passport photo (15 copies)","₹50"],["ID card lamination","₹10"],["A4 lamination","₹15"],["Aadhaar card or small lamination","₹10"],["Photo editing","₹30 & above"]]],
+["Xerox / photocopy",[["Black & white xerox (single side)","₹2"],["Black & white xerox (both sides)","₹3"],["Colour xerox","₹5"],["Document scan","₹5"],["PDF merge / split","₹20 & above"]]],
+["Printing",[["Colour print","₹10"],["Photo / document print","Ask at the shop"]]],
+["Photo frames",[["Photo frame selection and framing","Ask at the shop"]]],
+["Lamination",[["ID card lamination","₹10"],["A4 lamination","₹15"],["Aadhaar card or small lamination","₹10"]]],
+["Passport photos & editing",[["Passport photo (8 copies)","₹30"],["Passport photo (15 copies)","₹50"],["Photo editing","₹30 & above"]]],
 ["Online forms & government services (application fee)",[["General online form","₹50"],["Government job form","₹100"],["Railway job form","₹100"],["Scholarship application","₹100"],["College admission form","₹100"],["Residence certificate application","₹50"],["Caste certificate application","₹50"],["Income certificate application","₹50"],["Labour card application","₹1500","Will be issued in 15–20 days"],["Ayushman card assistance","₹50"],["PM Kisan assistance","₹50"],["Admit card download","₹20"],["Exam result download","₹20"],["Document upload / resize","₹20"],["PAN card new application","₹150"],["PAN card correction","₹130 & above"]]],
 ["Computer & document work",[["English typing","₹20 / page"],["Odia typing","₹40 / page & above"],["Resume / CV preparation","₹80"],["Bio-data preparation","₹60"],["Application letter writing","₹30"],["Project report typing","₹10 / page & above"],["PDF to Word conversion","₹30 & above"],["Email / document sending","₹20"],["Online registration","₹30 & above"]]],
 ["Mobile & DTH recharge",[["Airtel recharge","As per recharge"],["Jio recharge","As per recharge"],["Vodafone-Idea recharge","As per recharge"],["BSNL recharge","As per recharge"],["DTH recharge","As per recharge"]]],
