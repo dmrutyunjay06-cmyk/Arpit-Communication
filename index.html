@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://dmrutyunjay06-cmyk.github.io/Arpit-Communication/logo.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Arpit Communication","description":"Digital Seva Kendra: forms, certificates, payments, recharge, tickets and printing.","telephone":"+91-7077630139","openingHours":"Mo-Su 09:00-20:00","address":{"@type":"PostalAddress","streetAddress":"Kulhapal, Kansa","addressLocality":"Mitrapur","addressRegion":"Odisha","addressCountry":"IN"}}</script>
 <style>
@@ -163,7 +164,7 @@ nav button{flex:none}
  <div class="trust"><div><i>🤝</i><span><b>Personal assistance</b><small>Friendly help at the counter</small></span></div><div><i>📋</i><span><b>Know what to bring</b><small>Check a service guide first</small></span></div><div><i>📍</i><span><b>Local shop</b><small>Find us in Mitrapur</small></span></div></div>
  <div class="app-download">
   <div><div class="eb">ANDROID APP</div><h2>Arpit Communication on your phone</h2><p>Install our Android app for quick access to services, customer login and document uploads.</p></div>
-  <a class="b" href="https://github.com/dmrutyunjay06-cmyk/Arpit-Communication/releases/download/android-apk-latest/Arpit-Communication.apk">⬇ Download APK</a>
+  <button class="b" id="install-app" type="button" hidden>⬇ Install App</button><span id="install-help" style="font-size:12px;color:#CFD8D5">Open in Chrome on Android and choose “Install app” or “Add to Home screen”.</span>
  </div>
  <div class="sh"><div><div class="eb">Start here</div><h2>Popular services</h2></div><button data-go="services">View all <span class="n">19</span> →</button></div>
  <div class="grid" id="pop"></div>
@@ -374,5 +375,14 @@ var T=[
 $("pl").innerHTML=T.map(function(g){return '<div class="box"><h3>'+esc(g[0])+'</h3>'+g[1].map(function(r){return '<div class="rw"><span>'+esc(r[0])+(r[2]?'<small>'+esc(r[2])+'</small>':'')+'</span><b>'+esc(r[1])+'</b></div>'}).join("")+'</div>'}).join("");
 chips();list();show(location.hash.slice(1));
 </script>
-<script src="https://cdn.auth0.com/js/auth0-spa-js/2.2/auth0-spa-js.production.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="auth0-client.js" defer></script><script>window.addEventListener("load",function(){try{if(!sessionStorage.getItem("ac-welcome-seen")){document.getElementById("welcome-dialog").showModal();sessionStorage.setItem("ac-welcome-seen","1")}}catch(e){}});</script></body>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.2/auth0-spa-js.production.js" defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="auth0-client.js" defer></script><script>window.addEventListener("load",function(){try{if(!sessionStorage.getItem("ac-welcome-seen")){document.getElementById("welcome-dialog").showModal();sessionStorage.setItem("ac-welcome-seen","1")}}catch(e){}});</script>
+<script>
+(function(){
+ var installButton=document.getElementById("install-app"),promptEvent=null;
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptEvent=e;if(installButton)installButton.hidden=false;});
+ if(installButton)installButton.addEventListener("click",async function(){if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installButton.hidden=true;});
+ window.addEventListener("appinstalled",function(){if(installButton)installButton.hidden=true;});
+ if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("App install support unavailable",e);});});}
+})();
+</script></body>
 </html>
