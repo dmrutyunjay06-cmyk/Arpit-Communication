@@ -55,6 +55,7 @@
       }
       if (await auth0.isAuthenticated()) await signedIn();
       else signedOut();
+      await loadPublicContent();
     } catch (e) { say($("auth-status"), e.message || "Login setup failed."); }
   }
   function signedOut() {
@@ -202,6 +203,6 @@
       alert(e.message||"Could not submit your request.");
     }finally{busy=false;btn.disabled=false;btn.textContent="Submit service request";}
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ()=>{startSetup();loadPublicContent();}, {once:true});
-  else {startSetup();loadPublicContent();}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ()=>{const d=document.querySelector("#appointment-form [name=date]");if(d)d.min=new Date().toLocaleDateString("en-CA");startSetup();}, {once:true});
+  else {const d=document.querySelector("#appointment-form [name=date]");if(d)d.min=new Date().toLocaleDateString("en-CA");startSetup();}
 })();
