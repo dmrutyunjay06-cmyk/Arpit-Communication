@@ -288,7 +288,10 @@ var S=[
 ["bnk","🏡","Land payment services","Assistance with supported online land-related payments.",["plot","aad"]],
 ["trv","🎫","Train, flight & bus tickets","Ticket booking assistance for train, flight and bus journeys.",["trav","mob"]],
 ["prt","📷","Passport-size photos","Passport-size photo service for forms and applications.",["none"]],
-["prt","🖨️","Photo frames, xerox, print & lamination","Photo framing, photocopying, printing and lamination services.",["file"]],
+["prt","🖼️","Photo frames","Photo frame selection, sizing and framing assistance.",["file"]],
+["prt","📄","Xerox / photocopy","Black-and-white and colour photocopying for documents.",["file"]],
+["prt","🖨️","Printing","Document and photo printing from your phone, email or pen drive.",["file"]],
+["prt","📚","Lamination","ID card, Aadhaar-size and A4 document lamination.",["file"]],
 ["cmp","💻","Basic computer skills teaching","Beginner-friendly teaching for everyday computer use.",["note"]]];
 // Charges shown on the site. Write the charge between the quotes, for example "₹100". Leave empty to show "ask at the shop".
 var P={
@@ -309,7 +312,10 @@ var P={
 "Land payment services":"",
 "Train, flight & bus tickets":"",
 "Passport-size photos":"8 copies ₹30 · 15 copies ₹50",
-"Photo frames, xerox, print & lamination":"Xerox from ₹2 · Colour print ₹10",
+"Photo frames":"Ask at the shop",
+"Xerox / photocopy":"B&W single side ₹2 · Both sides ₹3 · Colour ₹5",
+"Printing":"Colour print ₹10 · Document scan ₹5",
+"Lamination":"ID card ₹10 · A4 ₹15 · Aadhaar/small ₹10",
 "Basic computer skills teaching":""
 };
 var cat="all",$=function(i){return document.getElementById(i)};
@@ -319,7 +325,7 @@ function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(funct
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
 function show(v){if(!$(v))v="home";["home","services","prices","print","pay","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":v==="pay"?"Pay online – ":v==="prices"?"Price list 2026-27 – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
 function go(v){location.hash=v==="home"?"":v;show(v)}
-function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";$("dl").innerHTML=s[4].map(function(k){return"<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==17;$("dlg").showModal()}
+function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";$("dl").innerHTML=s[4].map(function(k){return"<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");var pb=e.target.closest("[data-pay]");if(pb){$("pnote").value="Print "+pb.dataset.pay;upd();go("pay");return}
 if(g){if($("dlg").open)$("dlg").close();go(g.dataset.go);return}var c=e.target.closest("[data-i]");if(c){open_(+c.dataset.i);return}var h=e.target.closest("[data-c]");if(h){cat=h.dataset.c;chips();list()}});
 $("dx").onclick=function(){$("dlg").close()};
