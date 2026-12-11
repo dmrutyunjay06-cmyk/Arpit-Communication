@@ -198,5 +198,5 @@
     }finally{busy=false;btn.disabled=false;btn.textContent="Submit service request";}
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ()=>{startSetup();}, {once:true});
-  else {const d=document.querySelector("#appointment-form [name=date]");if(d)d.min=new Date().toLocaleDateString("en-CA");startSetup();}
+  else startSetup();
 })();
