@@ -1,16 +1,16 @@
 # Arpit Communication — Supabase + Auth0 setup
 
-This is a static GitHub Pages website. It does not use Cloudflare Pages, Workers, D1 or R2.
+The public website is hosted on Cloudflare Pages at https://arpit-communication.pages.dev/. It is a static HTML/CSS/JavaScript site; customer authentication and data are handled by Auth0 and Supabase.
 
 ## Architecture
 - Auth0: customer sign-in and account identity.
 - Supabase Postgres: service requests and document metadata.
 - Supabase Storage: private customer documents.
 - Supabase Row Level Security (RLS): customer isolation and admin permissions.
-- GitHub Pages: serves the existing website.
+- Cloudflare Pages: serves the public website from the repository's configured deployment source.
 
 ## 1. Create Supabase project
-Create a project at https://supabase.com/dashboard. In Project Settings → API, copy the Project URL and Publishable key (or legacy anon key). The project URL and publishable key you supplied have already been added to `auth0-client.js` on the feature branch.
+Create a project at https://supabase.com/dashboard. In Project Settings → API, copy the Project URL and Publishable key (or legacy anon key). The project URL and publishable key you supplied have already been added to `auth0-client.js` on the `main` branch.
 
 These are public browser configuration values. Never put a Supabase secret/service-role key in this repository or browser.
 
@@ -21,9 +21,9 @@ https://dev-ge3kqtml77xmhrw3.us.auth0.com/
 Use the tenant/client integration fields requested by the Supabase dashboard. The Auth0 application is a Single Page Application using Authorization Code Flow with PKCE.
 
 In Auth0, add these URLs:
-- Allowed Callback URL: https://dmrutyunjay06-cmyk.github.io/Arpit-Communication/
-- Allowed Logout URL: https://dmrutyunjay06-cmyk.github.io/Arpit-Communication/
-- Allowed Web Origin: https://dmrutyunjay06-cmyk.github.io
+- Allowed Callback URL: https://arpit-communication.pages.dev/
+- Allowed Logout URL: https://arpit-communication.pages.dev/
+- Allowed Web Origin: https://arpit-communication.pages.dev
 
 Do not add a client secret to the website.
 
@@ -42,7 +42,7 @@ exports.onExecutePostLogin = async (event, api) => {
 Assign the Auth0 admin role only to the shop owner's account. Do not give this role to customers. The role is checked by database policies, not just by hiding a button.
 
 ## 4. Create database and private bucket
-Open Supabase SQL Editor, paste and run all of supabase/schema.sql. It creates the orders and documents tables, RLS policies, and a private customer-documents bucket with an 8 MB limit and allowed MIME types.
+Open Supabase SQL Editor and run `supabase/schema.sql` first. Then run `supabase/feature-setup.sql`. The first file creates the orders and documents tables, RLS policies, and a private customer-documents bucket. The second creates reviews and announcements tables and their policies. If these scripts have not been run successfully, the matching website features will not work.
 
 Do not make the bucket public.
 
@@ -57,7 +57,7 @@ Do not make the bucket public.
 Do not ask customers to upload Aadhaar, bank, identity or other sensitive documents until these access tests pass. Explain why each document is needed, restrict staff access, and delete files when no longer required.
 
 ## 6. Publish
-Review the pull request, then merge it when ready. GitHub Pages must be configured to publish the repository's main branch (or its configured publishing source). This change does not publish anything by itself.
+Review the pull request, then merge it when ready. Cloudflare Pages must be connected to the correct GitHub repository and configured to deploy the intended branch (normally `main`). A successful GitHub commit alone does not prove that Cloudflare has deployed it.
 
 ## 7. SEO
-The canonical URL and sitemap use the GitHub Pages project URL. If you use a custom domain instead, update the canonical URL in index.html, robots.txt and sitemap.xml to that exact domain, then add it to Google Search Console and submit the sitemap.
+The canonical URL, `robots.txt` and `sitemap.xml` use `https://arpit-communication.pages.dev/`. If the live domain changes, update all three together, then add the live domain to Google Search Console and submit `/sitemap.xml`.
