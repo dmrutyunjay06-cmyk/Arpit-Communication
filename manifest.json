@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Arpit Communication",
   "short_name": "Arpit Comm",
-  "description": "Arpit Communication Digital Seva Kendra - services, customer login and document uploads.",
+  "description": "Arpit Communication Digital Seva Kendra - digital services, online forms, printing and customer support.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,6 +10,12 @@
   "theme_color": "#15324B",
   "orientation": "portrait",
   "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/logo.jpg",
       "sizes": "any",
