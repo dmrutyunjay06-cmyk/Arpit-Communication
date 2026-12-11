@@ -554,7 +554,7 @@ chips();list();show(location.hash.slice(1));
  let od=false;try{od=localStorage.getItem("ac-language")==="or"}catch(e){}
  document.documentElement.lang=od?"or":"en";translate();
  b.onclick=()=>setLang(document.documentElement.lang!=="or");
- new MutationObserver(()=>translate()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+ let translateQueued=false;new MutationObserver(()=>{if(translateQueued)return;translateQueued=true;requestAnimationFrame(()=>{translateQueued=false;translate();});}).observe(document.body,{childList:true,subtree:true});
 
 })();
 </script>
