@@ -7,6 +7,9 @@ on:
       - "android-app/**"
       - ".github/workflows/build-android-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,12 +34,25 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Build debug APK
+      - name: Build release APK
         run: gradle :app:assembleDebug
 
-      - name: Upload APK
+      - name: Prepare APK download
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Arpit-Communication.apk
+
+      - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: arpit-communication-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: android-app/app/build/outputs/apk/debug/Arpit-Communication.apk
           if-no-files-found: error
+
+      - name: Publish latest APK download on GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-apk-latest
+          name: Arpit Communication Android APK
+          body: Latest Android app build for Arpit Communication.
+          files: android-app/app/build/outputs/apk/debug/Arpit-Communication.apk
+          overwrite_files: true
+          make_latest: true
