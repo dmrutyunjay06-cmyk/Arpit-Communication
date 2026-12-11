@@ -132,8 +132,8 @@
     }catch(e){box.insertAdjacentHTML("beforeend",'<p class="admin-row">Admin tools could not load: '+safe(e.message)+'</p>');}
   }
   $("review-form")?.addEventListener("submit",async e=>{
-    e.preventDefault();const form=e.currentTarget,v=new FormData(form);$("review-message").textContent="Checking sign-in…";
-    try{await startSetup();if(!auth0||!(await auth0.isAuthenticated())){await login();return;}if(!supabase)throw new Error("Reviews are not configured yet.");const c=await auth0.getIdTokenClaims();const r=await supabase.from("reviews").insert({auth0_sub:c.sub,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is waiting for admin approval.";}catch(err){$("review-message").textContent=err.message;}
+    e.preventDefault();const form=e.currentTarget,v=new FormData(form);$("review-message").textContent="Submitting review…";
+    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is waiting for admin approval.";}catch(err){$("review-message").textContent=err.message;}
   });
 
   window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard};
