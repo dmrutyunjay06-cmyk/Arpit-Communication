@@ -95,7 +95,8 @@
       let q = supabase.from("orders").select("id,service_name,customer_name,mobile,notes,status,created_at").order("created_at",{ascending:false}).limit(300);
       if (!admin) q = q.eq("auth0_sub", claims.sub);
       const {data,error} = await q; if (error) throw error;
-      await renderOrders(data || [], admin);\n      if(admin) await addAdminDashboard();
+      await renderOrders(data || [], admin);
+      if(admin) await addAdminDashboard();
     } catch (e) { say($("account-content"), e.message); }
   }
   async function renderOrders(orders, admin) {
@@ -105,7 +106,7 @@
     const {data:docs,error} = await supabase.from("documents").select("order_id,id,original_name,size_bytes").in("order_id",ids);
     if (error) throw error;
     const counts={}; (docs||[]).forEach(d=>counts[d.order_id]=(counts[d.order_id]||0)+1);
-    box.innerHTML=orders.map(o=>'<article class="order-item"><div class="order-head"><b>'+safe(o.service_name)+'</b><span class="order-status">'+safe(statuses[o.status]||o.status)+'</span></div><small>Order '+safe(o.id)+' · '+safe(o.customer_name)+' · '+safe(o.mobile)+' · '+safe(new Date(o.created_at).toLocaleString())+' · '+(counts[o.id]||0)+' file(s)</small><p>'+safe(o.notes||"No additional notes")+'</p><div class="order-actions"><button class="x" data-docs="'+safe(o.id)+'">View / download documents</button>'+(admin?'<select data-status="'+safe(o.id)+'">'+Object.keys(statuses).map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+statuses[s]+'</option>').join("")+'</select><button class="x" data-save="'+safe(o.id)+'">Update status</button>':"")+'</div></article>').join("");
+    box.innerHTML=orders.map(o=>'<article class="order-item"><div class="order-head"><b>'+safe(o.service_name)+'</b><span class="order-status">'+safe(statuses[o.status]||o.status)+'</span></div><small>Order '+safe(o.id)+' · '+safe(o.customer_name)+' · '+safe(o.mobile)+' · '+safe(new Date(o.created_at).toLocaleString())+' · '+(counts[o.id]||0)+' file(s)</small><p>'+safe(o.notes||"No additional notes")+'</p><div class="order-actions"><button class="x" data-docs="'+safe(o.id)+'">View / download documents</button><button class="x" data-receipt="'+safe(o.id)+'">Print receipt</button>'+(admin?'<select data-status="'+safe(o.id)+'">'+Object.keys(statuses).map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+statuses[s]+'</option>').join("")+'</select><button class="x" data-save="'+safe(o.id)+'">Update status</button>':"")+'</div></article>').join("");
     box.querySelectorAll("[data-docs]").forEach(b=>b.addEventListener("click",()=>downloadDocs(b.dataset.docs)));
     box.querySelectorAll("[data-receipt]").forEach(b=>b.addEventListener("click",()=>printReceipt(orders.find(o=>String(o.id)===b.dataset.receipt))));
     box.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",async()=>{
