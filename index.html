@@ -503,7 +503,7 @@ chips();list();show(location.hash.slice(1));
   let n;while(n=walker.nextNode()){
    if(!originals.has(n))originals.set(n,n.nodeValue);
    const raw=originals.get(n),key=raw.trim();
-   if(M[key]){const leading=raw.match(/^\s*/)[0],trailing=raw.match(/\s*$/)[0];n.nodeValue=od?leading+M[key]+trailing:raw;}
+   if(M[key]){const leading=raw.match(/^\s*/)[0],trailing=raw.match(/\s*$/)[0],target=od?leading+M[key]+trailing:raw;if(n.nodeValue!==target)n.nodeValue=target;}
   }
   document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
    ["placeholder","aria-label","title"].forEach(a=>{if(!el.hasAttribute(a))return;let k=el.dataset["acOrig"+a]??el.getAttribute(a);if(!el.dataset["acOrig"+a])el.dataset["acOrig"+a]=k;if(M[k])el.setAttribute(a,od?M[k]:k)});
