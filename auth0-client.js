@@ -8,7 +8,7 @@
   const ROLE_CLAIM = "https://arpit-communication.app/roles";
   const $ = (id) => document.getElementById(id);
   const statuses = {received:"Received",reviewing:"Under review",documents_required:"Documents required",in_progress:"In progress",completed:"Completed",rejected:"Rejected"};
-  let auth0 = null, supabase = null, currentService = "", busy = false, setupPromise = null;
+  let auth0 = null, supabase = null, currentService = "", busy = false, setupPromise = null, notificationTimer = null, previousAnnouncement = null, previousStatuses = {};
   const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const say = (el, msg) => { if (el) el.textContent = msg; };
   const configured = () => !SUPABASE_URL.includes("YOUR_PROJECT_REF") && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
@@ -56,6 +56,7 @@
       if (await auth0.isAuthenticated()) await signedIn();
       else signedOut();
       await loadPublicContent();
+      beginLiveNotifications();
     } catch (e) { say($("auth-status"), e.message || "Login setup failed."); }
   }
   function signedOut() {
@@ -106,11 +107,20 @@
     const counts={}; (docs||[]).forEach(d=>counts[d.order_id]=(counts[d.order_id]||0)+1);
     box.innerHTML=orders.map(o=>'<article class="order-item"><div class="order-head"><b>'+safe(o.service_name)+'</b><span class="order-status">'+safe(statuses[o.status]||o.status)+'</span></div><small>Order '+safe(o.id)+' · '+safe(o.customer_name)+' · '+safe(o.mobile)+' · '+safe(new Date(o.created_at).toLocaleString())+' · '+(counts[o.id]||0)+' file(s)</small><p>'+safe(o.notes||"No additional notes")+'</p><div class="order-actions"><button class="x" data-docs="'+safe(o.id)+'">View / download documents</button>'+(admin?'<select data-status="'+safe(o.id)+'">'+Object.keys(statuses).map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+statuses[s]+'</option>').join("")+'</select><button class="x" data-save="'+safe(o.id)+'">Update status</button>':"")+'</div></article>').join("");
     box.querySelectorAll("[data-docs]").forEach(b=>b.addEventListener("click",()=>downloadDocs(b.dataset.docs)));
+    box.querySelectorAll("[data-receipt]").forEach(b=>b.addEventListener("click",()=>printReceipt(orders.find(o=>String(o.id)===b.dataset.receipt))));
     box.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",async()=>{
       const id=b.dataset.save,status=box.querySelector('[data-status="'+id+'"]').value;b.disabled=true;
       try { const {error}=await supabase.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;await openDashboard(); }
       catch(e){alert(e.message);} finally{b.disabled=false;}
     }));
+  }
+
+  function printReceipt(o){
+    if(!o)return;
+    const w=window.open("","_blank","width=720,height=800");
+    if(!w){alert("Please allow pop-ups to print the receipt.");return;}
+    w.document.write('<html><head><title>Service Receipt</title><style>body{font:14px Arial;padding:28px;color:#111}h1,h2{text-align:center}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}td:last-child{text-align:right;font-weight:bold}.meta{border-block:1px dashed #777;padding:12px;margin:18px 0}</style></head><body><h1>ARPIT COMMUNICATION</h1><p style="text-align:center">Digital Seva Kendra · Kulhapal, Kansa, Mitrapur, Baleshwar, Odisha<br>+91-7077630139</p><h2>SERVICE REQUEST RECEIPT</h2><div class="meta"><b>Order ID:</b> '+safe(o.id)+'<br><b>Date:</b> '+safe(new Date(o.created_at).toLocaleString())+'</div><table><tr><td>Customer</td><td>'+safe(o.customer_name)+'</td></tr><tr><td>Mobile</td><td>'+safe(o.mobile)+'</td></tr><tr><td>Service</td><td>'+safe(o.service_name)+'</td></tr><tr><td>Status</td><td>'+safe(statuses[o.status]||o.status)+'</td></tr><tr><td>Details</td><td>'+safe(o.notes||"—")+'</td></tr></table><p style="margin-top:28px">This is a service request acknowledgement, not a payment receipt.</p><p style="text-align:center;margin-top:35px">Thank you for choosing Arpit Communication.</p><script>window.onload=()=>window.print()<\/script></body></html>');
+    w.document.close();
   }
   async function downloadDocs(orderId) {
     const {data,error}=await supabase.from("documents").select("storage_path,original_name").eq("order_id",orderId);
@@ -118,12 +128,36 @@
     for(const d of data){const r=await supabase.storage.from("customer-documents").download(d.storage_path);if(r.error){alert(r.error.message);continue;}const url=URL.createObjectURL(r.data),a=document.createElement("a");a.href=url;a.download=d.original_name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   }
 
+
+  function beginLiveNotifications(){
+    if(notificationTimer)clearInterval(notificationTimer);
+    notificationTimer=setInterval(async()=>{
+      if(!supabase||document.visibilityState==="hidden")return;
+      try{
+        const {data}=await supabase.from("announcements").select("id,title,message").eq("active",true).order("created_at",{ascending:false}).limit(1);
+        if(data&&data[0]){if(previousAnnouncement&&previousAnnouncement!==data[0].id&&Notification.permission==="granted")new Notification(data[0].title,{body:data[0].message,icon:"logo.jpg"});previousAnnouncement=data[0].id;}
+        if(auth0&&await auth0.isAuthenticated()){
+          const claims=await auth0.getIdTokenClaims();
+          const {data:orders}=await supabase.from("orders").select("id,status").eq("auth0_sub",claims.sub).limit(30);
+          (orders||[]).forEach(o=>{if(previousStatuses[o.id]&&previousStatuses[o.id]!==o.status&&Notification.permission==="granted")new Notification("Order status updated",{body:"Order "+o.id+": "+(statuses[o.status]||o.status),icon:"logo.jpg"});previousStatuses[o.id]=o.status;});
+        }
+      }catch(e){}
+    },60000);
+  }
+  $("notify-enable")?.addEventListener("click",async()=>{
+    if(!("Notification" in window)){say($("notify-status"),"This browser does not support notifications.");return;}
+    const p=await Notification.requestPermission();
+    say($("notify-status"),p==="granted"?"Notifications enabled. Keep the website open for live updates.":"Notifications were not enabled.");
+  });
+
   async function addAdminDashboard(){
-    const box=document.createElement("section");box.className="admin-panel";box.innerHTML="<h3>Admin dashboard · Reviews &amp; Updates</h3><h3>Review moderation</h3><div id='admin-reviews'>Loading…</div><h3>Publish an update or offer</h3><form id='announcement-form'><label class='fl'>Title<input name='title' required maxlength='100'></label><label class='fl'>Message<textarea name='message' required maxlength='700' rows='3'></textarea></label><button class='b g' type='submit'>Publish update</button><p id='announcement-message'></p></form><div id='admin-announcements'></div>";
+    const box=document.createElement("section");box.className="admin-panel";box.innerHTML="<h3>Admin dashboard · Orders, Reviews &amp; Updates</h3><h3>Review moderation</h3><div id='admin-reviews'>Loading…</div><h3>Publish an update or offer</h3><form id='announcement-form'><label class='fl'>Title<input name='title' required maxlength='100'></label><label class='fl'>Message<textarea name='message' required maxlength='700' rows='3'></textarea></label><button class='b g' type='submit'>Publish update</button><p id='announcement-message'></p></form><div id='admin-announcements'></div>";
     $("account-content").appendChild(box);
     try{
-      const [rv,up]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100)]);
-      if(rv.error)throw rv.error;if(up.error)throw up.error;
+      const [rv,up,orders]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100),supabase.from("orders").select("id,status,service_name,customer_name,mobile,created_at").order("created_at",{ascending:false}).limit(500)]);
+      if(rv.error)throw rv.error;if(up.error)throw up.error;if(orders.error)throw orders.error;
+      const allOrders=orders.data||[];const summary=document.createElement("div");summary.className="admin-stats";const total=document.createElement("div");total.className="admin-stat";total.innerHTML="<b>"+allOrders.length+"</b><small>Total orders</small>";summary.appendChild(total);Object.entries(statuses).forEach(([key,label])=>{const n=document.createElement("div");n.className="admin-stat";n.innerHTML="<b>"+allOrders.filter(o=>o.status===key).length+"</b><small>"+safe(label)+"</small>";summary.appendChild(n)});box.appendChild(summary);
+      const exportButton=document.createElement("button");exportButton.className="x";exportButton.textContent="Export orders CSV";exportButton.onclick=()=>{const rows=[["Order ID","Customer","Mobile","Service","Status","Created"],...allOrders.map(o=>[o.id,o.customer_name,o.mobile,o.service_name,statuses[o.status]||o.status,o.created_at])];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="arpit-orders.csv";a.click();URL.revokeObjectURL(url)};box.appendChild(exportButton);
       $("admin-reviews").innerHTML=(rv.data||[]).map(r=>'<div class="admin-row"><b>'+safe(r.customer_name)+' · '+safe(r.rating)+'/5</b><p>'+safe(r.message)+'</p><button class="x" data-review="'+safe(r.id)+'" data-approved="'+(!r.approved)+'">'+(r.approved?"Hide review":"Approve review")+'</button></div>').join("")||"<p>No reviews yet.</p>";
       $("admin-announcements").innerHTML=(up.data||[]).map(a=>'<div class="admin-row"><b>'+safe(a.title)+'</b><p>'+safe(a.message)+'</p><button class="x" data-ann="'+safe(a.id)+'" data-active="'+(!a.active)+'">'+(a.active?"Unpublish":"Publish")+'</button></div>').join("");
       box.querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("reviews").update({approved:b.dataset.approved==="true"}).eq("id",b.dataset.review);if(r.error)alert(r.error.message);else await openDashboard();b.disabled=false;});
