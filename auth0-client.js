@@ -19,9 +19,27 @@
     if (!claims || !claims.__raw) throw new Error("Could not get your secure sign-in token.");
     return claims.__raw;
   }
+  function loadAuth0Sdk() {
+    if (window.auth0?.createAuth0Client) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-ac-auth0-fallback="true"]');
+      const script = existing || document.createElement("script");
+      const finish = () => window.auth0?.createAuth0Client
+        ? resolve()
+        : reject(new Error("Auth0 SDK loaded but createAuth0Client is unavailable."));
+      script.addEventListener("load", finish, {once:true});
+      script.addEventListener("error", () => reject(new Error("Could not load the Auth0 login library. Check your connection and refresh.")), {once:true});
+      if (!existing) {
+        script.src = "https://cdn.auth0.com/js/auth0-spa-js/2.31/auth0-spa-js.production.js";
+        script.async = true;
+        script.dataset.acAuth0Fallback = "true";
+        document.head.appendChild(script);
+      }
+    });
+  }
   async function setup() {
     try {
-      if (!window.auth0?.createAuth0Client) throw new Error("Auth0 SDK did not load. Refresh the page.");
+      await loadAuth0Sdk();
       auth0 = await window.auth0.createAuth0Client({
         domain: AUTH0_DOMAIN, clientId: AUTH0_CLIENT_ID,
         authorizationParams: {redirect_uri: location.origin + location.pathname, scope:"openid profile email"},
