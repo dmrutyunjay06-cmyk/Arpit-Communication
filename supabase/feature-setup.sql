@@ -64,7 +64,7 @@ create policy "Admins update appointments" on public.appointments
 drop policy if exists "Public read approved reviews" on public.reviews;
 create policy "Public read approved reviews" on public.reviews
   for select to anon, authenticated
-  using (approved = true or (auth.uid() is not null and ((auth.jwt() ->> 'sub') = auth0_sub or public.is_arpit_admin())));
+  using (approved = true or (((auth.jwt() ->> 'sub') = auth0_sub or public.is_arpit_admin())));
 
 drop policy if exists "Customers submit own reviews" on public.reviews;
 create policy "Customers submit own reviews" on public.reviews
@@ -80,7 +80,7 @@ create policy "Admins moderate reviews" on public.reviews
 drop policy if exists "Public read active announcements" on public.announcements;
 create policy "Public read active announcements" on public.announcements
   for select to anon, authenticated
-  using (active = true or (auth.uid() is not null and public.is_arpit_admin()));
+  using (active = true or (public.is_arpit_admin()));
 
 drop policy if exists "Admins manage announcements" on public.announcements;
 create policy "Admins manage announcements" on public.announcements
