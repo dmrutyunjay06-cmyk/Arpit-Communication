@@ -25,7 +25,7 @@ create table if not exists public.appointments (
 
 create table if not exists public.reviews (
   id uuid primary key default gen_random_uuid(),
-  auth0_sub text not null,
+  auth0_sub text,
   customer_name text not null,
   rating integer not null check (rating between 1 and 5),
   message text not null,
@@ -67,9 +67,10 @@ create policy "Public read approved reviews" on public.reviews
   using (approved = true or (((auth.jwt() ->> 'sub') = auth0_sub or public.is_arpit_admin())));
 
 drop policy if exists "Customers submit own reviews" on public.reviews;
-create policy "Customers submit own reviews" on public.reviews
-  for insert to authenticated
-  with check ((auth.jwt() ->> 'sub') = auth0_sub and approved = false);
+drop policy if exists "Anyone can submit reviews" on public.reviews;
+create policy "Anyone can submit reviews" on public.reviews
+  for insert to anon, authenticated
+  with check (auth0_sub is null and approved = false);
 
 drop policy if exists "Admins moderate reviews" on public.reviews;
 create policy "Admins moderate reviews" on public.reviews
