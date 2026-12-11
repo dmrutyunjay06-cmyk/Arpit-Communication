@@ -226,7 +226,7 @@
         const saved=await supabase.from("documents").insert({order_id:order.id,auth0_sub:claims.sub,storage_path:path,original_name:f.name.slice(0,180),content_type:f.type,size_bytes:f.size});
         if(saved.error)throw saved.error;
       }
-      $("order-dialog").close();alert("Your request was submitted. Order ID: "+order.id);await openDashboard();
+      $("order-dialog").close();const receiptData={id:order.id,customer_name:String(form.get("customerName")||"").trim(),mobile:String(form.get("mobile")||"").trim(),service_name:currentService,notes:String(form.get("notes")||"").trim(),status:"received",created_at:new Date().toISOString()};if(confirm("Your request was submitted. Order ID: "+order.id+"\\nWould you like to print your service receipt now?"))printReceipt(receiptData);await openDashboard();
     }catch(e){
       if(orderId)console.error("Order created; check uploaded files before retrying.",orderId,e);
       alert(e.message||"Could not submit your request.");
