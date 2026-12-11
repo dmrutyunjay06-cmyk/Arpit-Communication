@@ -548,7 +548,7 @@ chips();list();show(location.hash.slice(1));
     appliedForElement[a]=target;
    });
   });
-  b.textContent=od?"English":"ଓଡ଼ିଆ";
+  const toggleLabel=od?"English":"ଓଡ଼ିଆ";if(b.textContent!==toggleLabel)b.textContent=toggleLabel;
  }
  function setLang(od){document.documentElement.lang=od?"or":"en";try{localStorage.setItem("ac-language",od?"or":"en")}catch(e){}translate();}
  let od=false;try{od=localStorage.getItem("ac-language")==="or"}catch(e){}
