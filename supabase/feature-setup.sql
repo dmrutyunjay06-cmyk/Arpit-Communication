@@ -33,6 +33,10 @@ create table if not exists public.reviews (
   created_at timestamptz not null default now()
 );
 
+-- Existing reviews tables may have been created with auth0_sub NOT NULL.
+-- Anonymous review submissions store NULL here, so make the column nullable on upgrades too.
+alter table public.reviews alter column auth0_sub drop not null;
+
 create table if not exists public.announcements (
   id uuid primary key default gen_random_uuid(),
   title text not null,
