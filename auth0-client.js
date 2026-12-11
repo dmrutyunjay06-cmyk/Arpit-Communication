@@ -60,7 +60,7 @@
   }
   function signedOut() {
     $("account-btn").textContent = "Customer login";
-    $("admin-link").hidden = true; $("logout-btn").hidden = true; $("signup-btn").hidden = false;
+    $("admin-link").hidden = true; if($("admin-appointments-tab")) $("admin-appointments-tab").hidden = true; $("logout-btn").hidden = true; $("signup-btn").hidden = false;
     say($("auth-status"), "Sign in to submit service requests and view your orders.");
   }
   function startSetup() {
@@ -81,7 +81,7 @@
       const {error} = await supabase.from("orders").select("id").limit(1);
       if (error) throw error;
       const admin = Array.isArray(claims[ROLE_CLAIM]) && claims[ROLE_CLAIM].includes("admin");
-      $("admin-link").hidden = !admin;
+      $("admin-link").hidden = !admin; if($("admin-appointments-tab")) $("admin-appointments-tab").hidden = !admin;
       say($("auth-status"), "Signed in as " + (claims.name || claims.email || "customer") + (admin ? " · Admin access" : ""));
     } catch (e) { say($("auth-status"), e.message); }
   }
@@ -136,6 +136,25 @@
     const el=document.createElement("section");el.className="admin-panel";el.innerHTML="<h3>My appointments</h3>"+((data||[]).map(a=>'<div class="admin-row"><b>'+safe(a.service_name)+'</b><span>'+safe(a.preferred_date)+' · '+safe(a.preferred_time)+' · '+safe(apptLabels[a.status]||a.status)+'</span><small>'+safe(a.notes||"No notes")+'</small></div>').join("")||"<p>No appointments booked yet.</p>");
     $("account-content").appendChild(el);
   }
+  async function openAppointmentsPage(){
+    const msg=$("appointments-page-message"),list=$("appointments-page-list");
+    if(!msg||!list)return;
+    msg.textContent="Loading appointments…";list.innerHTML="";
+    try{
+      await startSetup();
+      if(!auth0||!(await auth0.isAuthenticated()))throw new Error("Please sign in with the admin account.");
+      const claims=await auth0.getIdTokenClaims();
+      const admin=Array.isArray(claims[ROLE_CLAIM])&&claims[ROLE_CLAIM].includes("admin");
+      if(!admin)throw new Error("Admin access is required to view all customer appointments.");
+      if(!supabase)throw new Error("Supabase is not configured yet.");
+      const {data,error}=await supabase.from("appointments").select("id,customer_name,mobile,service_name,preferred_date,preferred_time,status,notes,created_at").order("created_at",{ascending:false}).limit(200);
+      if(error)throw error;
+      const rows=data||[];
+      list.innerHTML=rows.map(a=>'<article class="admin-row"><div class="order-head"><b>'+safe(a.customer_name)+' · '+safe(a.service_name)+'</b><span class="order-status">'+safe(apptLabels[a.status]||a.status)+'</span></div><span>'+safe(a.mobile)+' · '+safe(a.preferred_date)+' · '+safe(a.preferred_time)+'</span><small>'+safe(a.notes||"No notes")+'</small><div class="order-actions"><select data-page-appt="'+safe(a.id)+'">'+Object.keys(apptLabels).map(s=>'<option value="'+s+'" '+(a.status===s?'selected':'')+'>'+apptLabels[s]+'</option>').join("")+'</select><button class="x" data-page-appt-save="'+safe(a.id)+'">Save status</button></div></article>').join("")||"<p>No appointments booked yet.</p>";
+      list.querySelectorAll("[data-page-appt-save]").forEach(b=>b.onclick=async()=>{b.disabled=true;const id=b.dataset.pageApptSave,status=list.querySelector('[data-page-appt="'+id+'"]').value;try{const r=await supabase.from("appointments").update({status}).eq("id",id);if(r.error)throw r.error;await openAppointmentsPage();}catch(e){msg.textContent=e.message;}finally{b.disabled=false;}});
+      msg.textContent=rows.length+" appointment(s) found.";
+    }catch(e){msg.textContent=e.message||"Could not load appointments.";}
+  }
   async function addAdminDashboard(){
     const box=document.createElement("section");box.className="admin-panel";box.innerHTML="<h3>Admin dashboard · Appointments</h3><div id='admin-appointments'>Loading…</div><h3>Review moderation</h3><div id='admin-reviews'>Loading…</div><h3>Publish an update or offer</h3><form id='announcement-form'><label class='fl'>Title<input name='title' required maxlength='100'></label><label class='fl'>Message<textarea name='message' required maxlength='700' rows='3'></textarea></label><button class='b g' type='submit'>Publish update</button><p id='announcement-message'></p></form><div id='admin-announcements'></div>";
     $("account-content").appendChild(box);
@@ -160,7 +179,7 @@
     try{await startSetup();if(!auth0||!(await auth0.isAuthenticated())){await login();return;}if(!supabase)throw new Error("Reviews are not configured yet.");const c=await auth0.getIdTokenClaims();const r=await supabase.from("reviews").insert({auth0_sub:c.sub,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is waiting for admin approval.";}catch(err){$("review-message").textContent=err.message;}
   });
 
-  window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard};
+  window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard,openAppointmentsPage};
   window.ACServiceOrder=async function(service){
     currentService=service;
     if(!auth0||!(await auth0.isAuthenticated())){await login();return;}
@@ -178,6 +197,8 @@
     if(id==="logout-btn")logout();
     if(id==="signup-btn")login("signup");
     if(id==="admin-link")openDashboard();
+    if(e.target.closest("[data-go=appointments]"))openAppointmentsPage();
+    if(id==="refresh-admin-appointments")openAppointmentsPage();
   });
   $("service-order-form").addEventListener("submit",async e=>{
     e.preventDefault();if(busy)return;busy=true;const btn=$("order-submit");btn.disabled=true;btn.textContent="Submitting…";
