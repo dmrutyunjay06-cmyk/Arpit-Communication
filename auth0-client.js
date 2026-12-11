@@ -188,7 +188,23 @@
   };
   document.addEventListener("click",e=>{
     const id=e.target.id;
-    if(id==="account-btn"){if(auth0)auth0.isAuthenticated().then(ok=>ok?openDashboard():login());else login();}
+    if(id==="account-btn"){
+      const dialog=$("account-dialog");
+      if(dialog&&!dialog.open)dialog.showModal();
+      say($("auth-status"),"Connecting to secure customer login…");
+      say($("account-content"),"Please wait…");
+      (async()=>{
+        try{
+          await startSetup();
+          if(!auth0)throw new Error("Login could not initialize. Please refresh the page and try again.");
+          if(await auth0.isAuthenticated())await openDashboard();
+          else await login();
+        }catch(err){
+          say($("auth-status"),"Login problem: "+(err.message||"Please try again."));
+          say($("account-content"),"If this continues, contact the shop on WhatsApp: +91-7077630139.");
+        }
+      })();
+    }
     if(id==="order-from-service")window.ACServiceOrder($("dt").textContent);
     if(id==="welcome-login"){$("welcome-dialog").close();login();}
     if(id==="welcome-close")$("welcome-dialog").close();
