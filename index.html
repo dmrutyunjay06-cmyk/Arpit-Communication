@@ -188,7 +188,7 @@ body.dark .portal-dialog,body.dark dialog{background:var(--card);color:var(--ink
   <h1>Digital services,<br>closer to home.</h1>
   <p>Get friendly help with forms, certificates, payments and everyday online services at Arpit Communication.</p>
   <div class="row"><button class="b g" data-go="services">Explore all services →</button><button class="b o" data-go="visit">Plan a visit</button></div>
- </div><div class="orb"><img class="lg" src="logo.jpg" alt="Arpit Communication logo – Connect, Communicate, Grow" width="168" height="168"><span>✓ <span class="n">19</span> service options</span></div></div>
+ </div><div class="orb"><img class="lg" src="logo.jpg" alt="Arpit Communication logo – Connect, Communicate, Grow" width="168" height="168"><span>✓ <span class="n">36</span> service options</span></div></div>
  <section class="all-services-banner" aria-label="All digital services at one place">
   <div class="asb-top"><div><span class="asb-kicker">ARPIT COMMUNICATION · DIGITAL SEVA KENDRA</span><h2>All Digital Services<br><em>at One Place</em></h2><p>Your trusted local partner for everyday online services.</p></div><div class="asb-stamp">ONE STOP<br><b>DIGITAL</b><br>SERVICE</div></div>
   <div class="asb-grid">
@@ -207,7 +207,7 @@ body.dark .portal-dialog,body.dark dialog{background:var(--card);color:var(--ink
   <div><div class="eb">ANDROID APP</div><h2>Arpit Communication on your phone</h2><p>Install our Android app for quick access to Arpit Communication services and updates.</p></div>
   <button class="b" id="install-app" type="button" hidden>⬇ Install App</button><span id="install-help" style="font-size:12px;color:#CFD8D5">Open in Chrome on Android and choose “Install app” or “Add to Home screen”.</span>
  </div>
- <div class="sh"><div><div class="eb">Start here</div><h2>Popular services</h2></div><button data-go="services">View all <span class="n">19</span> →</button></div>
+ <div class="sh"><div><div class="eb">Start here</div><h2>Popular services</h2></div><button data-go="services">View all <span class="n">36</span> →</button></div>
  <div class="grid" id="pop"></div>
  <div class="band" style="background:var(--card);border:1px solid var(--line);margin-bottom:0"><div><div class="eb">Upload &amp; print</div><h2>Send your file, collect your printout.</h2><p>Upload from your phone and skip the wait at the counter.</p></div><button class="b g" data-go="print">Upload a file →</button></div>
  <div class="band"><div><div class="eb">Visit Arpit Communication</div><h2>Help is just around the corner.</h2><p>Kulhapal, Kansa, Mitrapur, Baleshwar, Odisha</p><b>Monday to Sunday, 9 AM to 8 PM</b></div><a class="b g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Arpit+Communication+Kulhapal+Kansa+Mitrapur+Baleshwar+Odisha">◆ Open in Google Maps</a></div>
@@ -329,22 +329,36 @@ body.dark .portal-dialog,body.dark dialog{background:var(--card);color:var(--ink
 var D={aad:"Aadhaar card",ph:"Passport-size photo",mob:"Mobile number (linked to Aadhaar if possible)",bank:"Bank passbook",addr:"Address proof",age:"Date-of-birth / age proof",ration:"Ration card",sign:"Signature",marks:"Mark sheets and certificates",caste:"Caste certificate (if any)",inc:"Income certificate",land:"Land record (khatian)",mail:"Email ID",id:"Photo ID",card:"Bank card or passbook, and mobile linked to the account",tc:"Transfer certificate (TC)",none:"Nothing special. Just come in.",num:"Mobile number or DTH customer ID",plot:"Plot / khatian details and earlier receipt",trav:"Passenger names, ages, travel date and photo ID",file:"Photos or files on your phone / pen drive",note:"A notebook and pen"};
 var C={id:["Identity & documents","#F5E9DF","#9A542F"],sch:["Schemes","#E7EAF5","#4B5A9A"],edu:["Forms & education","#E4EEE8","#4E7962"],bnk:["Banking & payments","#E4EEE8","#496F65"],rec:["Recharge","#F5EEDC","#A27028"],trv:["Travel","#E7EAF5","#4B5A9A"],prt:["Photo & print","#EEE8F4","#7A5C95"],cmp:["Computer skills","#E4EEE8","#496F65"]};
 var S=[
-["id","🪪","PAN card applications","Help with new PAN applications and corrections.",["aad","ph","mob","age","sign"]],
-["id","👷","Labour card assistance","Help applying for a labour card and preparing supporting records.",["aad","bank","ph","mob","addr"]],
-["id","🏛️","Residence, caste & income certificates","Assistance applying for residence, caste and income certificates.",["aad","ration","addr","ph","mob"]],
-["id","🗳️","Voter card applications","Help with voter registration and voter-detail updates.",["aad","age","addr","ph","mob"]],
-["id","🍚","Ration card applications","Assistance with ration card applications and related updates.",["aad","addr","ph","mob"]],
-["id","🚗","Driving licence applications","Help finding and completing the appropriate driving licence form.",["aad","age","addr","ph","sign","mob"]],
+["id","🪪","New PAN card application","Assistance with a new PAN card application.",["aad","ph","mob","age","sign"]],
+["id","✏️","PAN card correction","Help correcting details on an existing PAN card.",["aad","ph","mob","age","sign"]],
+["id","👷","Labour card application","Help applying for a labour card and preparing supporting records.",["aad","bank","ph","mob","addr"]],
+["id","🏠","Residence certificate","Assistance applying for a residence certificate.",["aad","ration","addr","ph","mob"]],
+["id","📜","Caste certificate","Assistance applying for a caste certificate.",["aad","ration","addr","ph","mob"]],
+["id","💰","Income certificate","Assistance applying for an income certificate.",["aad","ration","addr","ph","mob"]],
+["id","🗳️","New voter registration","Help with new voter registration.",["aad","age","addr","ph","mob"]],
+["id","🗳️","Voter card correction / update","Help updating details on an existing voter card.",["aad","age","addr","ph","mob"]],
+["id","🍚","New ration card application","Assistance with a new ration card application.",["aad","addr","ph","mob"]],
+["id","➕","Add member to ration card","Help with adding a family member to a ration card.",["aad","addr","ph","mob"]],
+["id","📝","Ration card correction / update","Help correcting or updating ration card details.",["aad","addr","ph","mob"]],
+["id","🚗","Driving licence application","Help finding and completing the appropriate driving licence form.",["aad","age","addr","ph","sign","mob"]],
 ["sch","🛡️","Ayushman card assistance","Guidance with eligibility checks and Ayushman card steps.",["aad","ration","mob"]],
-["sch","🌱","PM-Kisan & CM-Kisan applications","Help with PM-Kisan and CM-Kisan application steps.",["aad","bank","land","mob"]],
-["sch","💗","Madhubabu Pension Yojana applications","Assistance preparing an application for Madhubabu Pension Yojana.",["aad","age","bank","ph","ration","mob"]],
-["edu","💼","Government & private job forms","Online applications for government and private job openings.",["aad","marks","ph","sign","mail","mob"]],
-["edu","🎓","+2 & +3 application forms","Help with +2 and +3 admission or application forms.",["aad","marks","tc","caste","ph","mob"]],
+["sch","🌱","PM-Kisan application","Help with PM-Kisan application steps.",["aad","bank","land","mob"]],
+["sch","🌱","CM-Kisan application","Help with CM-Kisan application steps.",["aad","bank","land","mob"]],
+["sch","💗","Madhubabu Pension Yojana application","Assistance preparing an application for Madhubabu Pension Yojana.",["aad","age","bank","ph","ration","mob"]],
+["edu","💼","Government job forms","Online applications for government job openings.",["aad","marks","ph","sign","mail","mob"]],
+["edu","💼","Private job forms","Online applications for private job openings.",["aad","marks","ph","sign","mail","mob"]],
+["edu","🎓","+2 admission forms","Help with +2 admission or application forms.",["aad","marks","tc","caste","ph","mob"]],
+["edu","🎓","+3 admission forms","Help with +3 admission or application forms.",["aad","marks","tc","caste","ph","mob"]],
 ["edu","🎓","Scholarship applications","Assistance with online scholarship forms and document uploads.",["aad","marks","bank","inc","caste","mob"]],
-["bnk","🏦","Bank withdrawals, deposits & balance checks","Banking assistance for supported withdrawal, deposit and balance services.",["aad","card"]],
-["rec","📱","TV & mobile recharge","Recharge help for supported mobile and TV/DTH providers.",["num"]],
+["bnk","🏦","Bank withdrawal assistance","Banking assistance for supported withdrawal services.",["aad","card"]],
+["bnk","🏦","Bank deposit assistance","Banking assistance for supported deposit services.",["aad","card"]],
+["bnk","💳","Bank balance check","Balance-check assistance through supported arrangements.",["aad","card"]],
+["rec","📱","Mobile recharge","Recharge help for supported mobile providers.",["num"]],
+["rec","📺","DTH / TV recharge","Recharge help for supported TV/DTH providers.",["num"]],
 ["bnk","🏡","Land payment services","Assistance with supported online land-related payments.",["plot","aad"]],
-["trv","🎫","Train, flight & bus tickets","Ticket booking assistance for train, flight and bus journeys.",["trav","mob"]],
+["trv","🚆","Train ticket booking","Train ticket booking assistance.",["trav","mob"]],
+["trv","✈️","Flight ticket booking","Flight ticket booking assistance.",["trav","mob"]],
+["trv","🚌","Bus ticket booking","Bus ticket booking assistance.",["trav","mob"]],
 ["prt","📷","Passport-size photos","Passport-size photo service for forms and applications.",["none"]],
 ["prt","🖼️","Photo frames","Photo frame selection, sizing and framing assistance.",["file"]],
 ["prt","📄","Xerox / photocopy","Black-and-white and colour photocopying for documents.",["file"]],
@@ -353,22 +367,33 @@ var S=[
 ["cmp","💻","Basic computer skills teaching","Beginner-friendly teaching for everyday computer use.",["note"]]];
 // Charges shown on the site. Write the charge between the quotes, for example "₹100". Leave empty to show "ask at the shop".
 var P={
-"PAN card applications":"New ₹150 · Correction from ₹130",
+"New PAN card application":"₹150",
+"PAN card correction":"From ₹130",
 "Labour card assistance":"₹1500 · issued in 15–20 days",
-"Residence, caste & income certificates":"₹50 each",
+"Residence certificate":"₹50",
+"Caste certificate":"₹50",
+"Income certificate":"₹50",
 "Voter card applications":"100",
 "Ration card applications":"",
 "Driving licence applications":"",
 "Ayushman card assistance":"₹50",
-"PM-Kisan & CM-Kisan applications":"PM-Kisan ₹50",
+"PM-Kisan application":"₹50",
+"CM-Kisan application":"Ask at the shop",
 "Madhubabu Pension Yojana applications":"",
-"Government & private job forms":"Govt & railway job ₹100",
-"+2 & +3 application forms":"College admission ₹100",
+"Government job forms":"₹100",
+"Private job forms":"Ask at the shop",
+"+2 admission forms":"₹100",
+"+3 admission forms":"₹100",
 "Scholarship applications":"₹100",
-"Bank withdrawals, deposits & balance checks":"",
-"TV & mobile recharge":"As per recharge",
+"Bank withdrawal assistance":"Ask at the shop",
+"Bank deposit assistance":"Ask at the shop",
+"Bank balance check":"Ask at the shop",
+"Mobile recharge":"As per recharge",
+"DTH / TV recharge":"As per recharge",
 "Land payment services":"",
-"Train, flight & bus tickets":"",
+"Train ticket booking":"Ask at the shop",
+"Flight ticket booking":"Ask at the shop",
+"Bus ticket booking":"Ask at the shop",
 "Passport-size photos":"8 copies ₹30 · 15 copies ₹50",
 "Photo frames":"Ask at the shop",
 "Xerox / photocopy":"B&W single side ₹2 · Both sides ₹3 · Colour ₹5",
