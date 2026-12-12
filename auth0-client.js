@@ -176,7 +176,7 @@
     currentService=service;
     if(!auth0||!(await auth0.isAuthenticated())){await login();return;}
     if(!supabase){alert("The customer portal is not configured yet. Please contact the shop.");return;}
-    $("order-service").textContent=service;$("service-order-form").reset();$("order-files").value="";const chosen=(window.ACSelectedServiceFiles||[]).filter(Boolean);if(chosen.length){const dt=new DataTransfer();chosen.slice(0,5).forEach(f=>dt.items.add(f));$("order-files").files=dt.files;} $("order-dialog").showModal();
+    $("order-service").textContent=service;$("service-order-form").reset();$("order-files").value="";$("order-dialog").showModal();
   };
   document.addEventListener("click",e=>{
     const id=e.target.id;
