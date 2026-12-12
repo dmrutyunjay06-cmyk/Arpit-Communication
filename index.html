@@ -409,7 +409,48 @@ var P={
 var cat="all",$=function(i){return document.getElementById(i)};
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var PHOTO_DOC="https://images.unsplash.com/photo-1735825764485-93a381fd5779?auto=format&fit=crop&w=700&q=80",PHOTO_BANK="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80",PHOTO_TRAVEL="https://images.unsplash.com/photo-1576737064520-f45d313d17ff?auto=format&fit=crop&w=700&q=80",PHOTO_TRAIN="https://images.unsplash.com/photo-1465694930354-a394444f1294?auto=format&fit=crop&w=700&q=80",PHOTO_BUS="https://images.unsplash.com/photo-1769781942941-03b98edbad0d?auto=format&fit=crop&w=700&q=80",PHOTO_PRINT="https://images.unsplash.com/photo-1503694978374-8a2fa686963a?auto=format&fit=crop&w=700&q=80",PHOTO_CAMERA="https://images.unsplash.com/photo-1576737064520-f45d313d17ff?auto=format&fit=crop&w=700&q=80",PHOTO_CREATIVE="https://images.unsplash.com/photo-1715154470884-1c2be0b0129f?auto=format&fit=crop&w=700&q=80";
-function servicePhoto(s){var t=s[2];if(/Bank|recharge|payment/i.test(t))return PHOTO_BANK;if(/Train/i.test(t))return PHOTO_TRAIN;if(/Bus/i.test(t))return PHOTO_BUS;if(/Flight|Passport-size|Birthday/i.test(t))return PHOTO_TRAVEL;if(/Xerox|Printing|Lamination/i.test(t))return PHOTO_PRINT;if(/Video editing|Banner design|Photo frames/i.test(t))return PHOTO_CREATIVE;return PHOTO_DOC}
+function servicePhoto(s){var photos={
+"New PAN card application":"pan card document",
+"PAN card correction":"identity document correction",
+"Labour card application":"construction worker safety helmet",
+"Residence certificate":"house residence document",
+"Caste certificate":"official certificate paper",
+"Income certificate":"income finance paperwork",
+"New voter registration":"voter registration ballot",
+"Voter card correction / update":"voter identity card",
+"New ration card application":"food ration groceries card",
+"Add member to ration card":"family groceries food basket",
+"Ration card correction / update":"ration card paperwork",
+"Driving licence application":"driving license car keys",
+"Ayushman card assistance":"health insurance medical card",
+"PM-Kisan application":"farmer agriculture field",
+"CM-Kisan application":"farmer crop field",
+"Madhubabu Pension Yojana application":"senior citizen pension",
+"Government job forms":"government office application paperwork",
+"Private job forms":"job interview resume laptop",
+"+2 admission forms":"school student books",
+"+3 admission forms":"college campus students",
+"Scholarship applications":"student scholarship graduation books",
+"Bank withdrawal assistance":"bank cash withdrawal",
+"Bank deposit assistance":"bank deposit money",
+"Bank balance check":"banking atm card",
+"Mobile recharge":"smartphone mobile phone",
+"DTH / TV recharge":"television remote control",
+"Land payment services":"land property documents",
+"Train ticket booking":"passenger train railway station",
+"Flight ticket booking":"airplane airport travel",
+"Bus ticket booking":"public bus transport",
+"Passport-size photos":"passport portrait photography",
+"Photo frames":"picture photo frame",
+"Xerox / photocopy":"photocopier office machine",
+"Printing":"printer printing paper",
+"Lamination":"document laminating machine",
+"Video editing":"video editing computer timeline",
+"Birthday photography":"birthday party photographer camera",
+"Birthday video shooting":"birthday videography camera",
+"Banner design":"graphic design banner computer",
+"Basic computer skills teaching":"computer keyboard learning"
+};var q=photos[s[2]]||"digital service";return "https://loremflickr.com/480/360/"+encodeURIComponent(q)+"?lock="+(S.indexOf(s)+1)}
 function card(s,i){var c=C[s[0]],photo=servicePhoto(s);return '<button class="card photo-card" data-i="'+i+'" style="--service-bg:'+c[1]+';--service-accent:'+c[2]+'"><span class="service-photo"><img src="'+photo+'" alt="'+esc(s[2])+'" loading="lazy"></span><span class="service-copy"><h3>'+esc(s[2])+'</h3><p>'+esc(s[3])+'</p><span class="cat" style="color:'+c[2]+'">'+c[0]+'</span>'+(P[s[2]]?'<span class="pr">'+esc(P[s[2]])+'</span>':"")+'</span><em style="color:'+c[2]+'">›</em></button>'}
 function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(function(s,i){if(cat!=="all"&&s[0]!==cat)return;if(q&&(s[2]+" "+s[3]).toLowerCase().indexOf(q)<0)return;n++;h+=card(s,i)});$("all").innerHTML=h||'<div class="empty">No service found. Try another word, or WhatsApp us and ask.</div>';$("cnt").textContent=n}
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
