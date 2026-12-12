@@ -164,7 +164,7 @@ body.dark .asb-item{background:#f8fbff;color:#10294b}
 body.dark .qr{background:#fff}
 body.dark .portal-dialog,body.dark dialog{background:var(--card);color:var(--ink)}
 .theme-toggle{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;white-space:nowrap}
-.guide{margin:18px 0 14px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--note)}
+.guide{margin:18px 0 14px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--note)}.doc-upload-row{list-style:none;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.doc-upload-label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--ink)}.doc-pick{position:relative;display:inline-flex;align-items:center;background:#dbeafe;color:#174a83;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;overflow:hidden}.doc-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.doc-file-name{display:block;width:100%;font-size:11px;color:var(--mute);font-weight:500;overflow-wrap:anywhere}
 .guide h4{margin:0 0 8px;font-size:14px;color:var(--ink)}
 .guide ol{margin:0;padding-left:20px}
 .guide li{padding:3px 0;font-size:13px;color:var(--mute)}
@@ -406,7 +406,7 @@ var P={
 "Lamination":"ID card ₹10 · A4 ₹15 · Aadhaar/small ₹10",
 "Basic computer skills teaching":""
 };
-var cat="all",$=function(i){return document.getElementById(i)};
+var cat="all",$=function(i){return document.getElementById(i)},selectedServiceFiles=[];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 var SERVICE_PHOTOS={
 "New PAN card application":"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=640&q=80",
@@ -457,12 +457,13 @@ function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(funct
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
 function show(v){if(!$(v))v="home";["home","services","prices","reviews","updates","print","pay","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":v==="pay"?"Pay online – ":v==="prices"?"Price list 2026-27 – ":v==="booking"?"Book a visit – ":v==="reviews"?"Customer reviews – ":v==="updates"?"Latest updates – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
 function go(v){location.hash=v==="home"?"":v;show(v)}
-function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";$("dl").innerHTML=s[4].map(function(k){return"<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
+function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";selectedServiceFiles=[];window.ACSelectedServiceFiles=[];$("dl").innerHTML=s[4].map(function(k,i){return '<li class="doc-upload-row"><label class="doc-upload-label">'+esc(D[k])+'<span class="doc-pick">＋ Choose file<input type="file" data-doc-file="'+i+'" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"></span><small class="doc-file-name" data-doc-name="'+i+'">No file selected</small></label></li>'}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");var pb=e.target.closest("[data-pay]");if(pb){$("pnote").value="Print "+pb.dataset.pay;upd();go("pay");return}
 if(g){if($("dlg").open)$("dlg").close();go(g.dataset.go);return}var c=e.target.closest("[data-i]");if(c){open_(+c.dataset.i);return}var h=e.target.closest("[data-c]");if(h){cat=h.dataset.c;chips();list()}});
 $("dx").onclick=function(){$("dlg").close()};
 $("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
-$("q").addEventListener("input",list);
+$("dl").addEventListener("change",function(e){var input=e.target.closest("[data-doc-file]");if(!input)return;var f=input.files&&input.files[0];if(!f)return;if(f.size>8*1024*1024){alert("Each file must be 8 MB or smaller.");input.value="";return;}var allowed=["application/pdf","image/jpeg","image/png","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document"];if(!allowed.includes(f.type)){alert("Please choose a PDF, JPG, PNG or Word document.");input.value="";return;}selectedServiceFiles[Number(input.dataset.docFile)]=f;window.ACSelectedServiceFiles=selectedServiceFiles.filter(Boolean);var name=$("dl").querySelector('[data-doc-name="'+input.dataset.docFile+'"]');if(name)name.textContent="✓ "+f.name+" selected";});
+ $("q").addEventListener("input",list);
 document.querySelectorAll(".n").forEach(function(n){n.textContent=S.length});
 $("pop").innerHTML=[0,1,2].map(function(i){return card(S[i],i)}).join("");
 window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
