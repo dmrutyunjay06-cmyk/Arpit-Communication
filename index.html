@@ -238,7 +238,7 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
   <button class="brand" data-go="home" aria-label="Arpit Communication home"><img class="mark" src="logo.jpg" alt="" width="44" height="44"><span><span class="bn" style="display:block;line-height:1.3">ARPIT COMMUNICATION</span><span class="bs">DIGITAL SEVA KENDRA</span></span></button>
   <div class="acts"><button class="theme-toggle" id="language-toggle" type="button">ଓଡ଼ିଆ</button><button class="theme-toggle" id="account-btn" type="button">Customer login</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">🌙 Dark</button><a class="pill call" href="tel:+917077630139" aria-label="Call +91-7077630139">📞<span><small>CALL THE SHOP</small><b>+91-7077630139</b></span></a><a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/917077630139">💬 WhatsApp</a></div>
  </div>
- <nav><button data-go="home">Home</button><button data-go="queue">Queue &amp; Token</button><button data-go="services">Services</button><button data-go="prices">Prices</button><button data-go="reviews">Reviews</button><button data-go="updates">Updates</button><button data-go="print">Upload &amp; print</button><button data-go="pay">Pay</button><button data-go="visit">Visit us</button></nav>
+ <nav><button data-go="home">Home</button><button data-go="queue">Queue &amp; Token</button><button data-go="documents">Document Checker</button><button data-go="services">Services</button><button data-go="prices">Prices</button><button data-go="reviews">Reviews</button><button data-go="updates">Updates</button><button data-go="print">Upload &amp; print</button><button data-go="pay">Pay</button><button data-go="visit">Visit us</button></nav>
 </div></header>
 
 <main>
@@ -319,7 +319,7 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 <label class="fl">Service<select class="search" name="service" required><option value="">Choose service</option><option>PAN Card</option><option>Ration Card</option><option>Scholarship</option><option>Labour Card</option><option>Certificate</option><option>Online Form</option><option>Printing &amp; Xerox</option><option>Other</option></select></label>
 <button class="b g" type="submit">Request token</button><p id="ac-token-message" role="status"></p></form>
 <div class="box"><div class="eb">LIVE QUEUE</div><h3>Now Serving</h3><div id="ac-now-serving" style="font-size:42px;font-weight:900;color:var(--brick)">—</div><p id="ac-queue-summary">Queue information will appear here.</p><button class="x" id="ac-queue-refresh" type="button">Refresh queue</button></div></div>
-<div class="box"><h3>How it works</h3><ol class="how"><li><b>Request a token</b>Enter your name, mobile and required service.</li><li><b>Keep your token number</b>Show it when you arrive at the shop.</li><li><b>Watch Now Serving</b>Check this page for queue progress.</li></ol><p style="margin-top:16px;font-size:12px;color:var(--mute)">Token requests are subject to shop confirmation. A token does not guarantee a fixed waiting time.</p></div></div></section>\n<section id="reviews" class="pg" hidden><div class="w">
+<div class="box"><h3>How it works</h3><ol class="how"><li><b>Request a token</b>Enter your name, mobile and required service.</li><li><b>Keep your token number</b>Show it when you arrive at the shop.</li><li><b>Watch Now Serving</b>Check this page for queue progress.</li></ol><p style="margin-top:16px;font-size:12px;color:var(--mute)">Token requests are subject to shop confirmation. A token does not guarantee a fixed waiting time.</p></div></div></section>\n<section id="documents" class="pg" hidden><div class="w"><div class="eb">DOCUMENT READY CHECKER</div><h1>Check before you visit</h1><p>Choose your service and tick the documents you already have. This checklist is a preparation guide; exact requirements can vary by application and official rules.</p><div class="box"><label class="fl">Select service<select class="search" id="ac-doc-service"><option value="">Choose a service</option><option value="pan">PAN Card</option><option value="ration">Ration Card</option><option value="scholarship">Scholarship</option><option value="labour">Labour Card</option><option value="certificate">Certificate</option><option value="online">Online Form / Admission / Exam</option><option value="print">Printing &amp; Xerox</option></select></label><div id="ac-doc-checklist" style="margin-top:18px"><div class="empty">Select a service to see its document checklist.</div></div><div id="ac-doc-progress" style="margin-top:14px;color:var(--mute);font-size:13px"></div><div class="row" style="margin-top:14px"><button class="b g" id="ac-doc-whatsapp" type="button">Send checklist to WhatsApp</button><button class="x" id="ac-doc-reset" type="button">Reset checklist</button></div><p id="ac-doc-status" role="status" style="margin-top:10px;color:var(--mute);font-size:12px"></p></div><div class="note" style="margin-top:16px">ℹ️ This tool helps you prepare. It does not verify eligibility or replace the official department's document list. Please confirm before submitting.</div></div></section>\n<section id="reviews" class="pg" hidden><div class="w">
  <div class="eb">CUSTOMER FEEDBACK</div><h1>Reviews from our customers.</h1><p>Read customer feedback or share your experience.</p>
  <div id="public-reviews" class="pl"><div class="box">Loading reviews…</div></div>
  <form class="box" id="review-form"><h3>Share your experience</h3><div class="fg"><label class="fl">Your name<input class="search" name="name" required maxlength="80"></label><label class="fl">Rating<select class="search" name="rating" required><option value="5">★★★★★ – Excellent</option><option value="4">★★★★ – Very good</option><option value="3">★★★ – Good</option><option value="2">★★ – Fair</option><option value="1">★ – Poor</option></select></label></div><label class="fl">Your review<textarea class="search" name="message" rows="3" required minlength="8" maxlength="700"></textarea></label><button class="b g" type="submit">Submit review</button><p id="review-message" role="status"></p></form>
@@ -559,7 +559,7 @@ function servicePhoto(s){return SERVICE_PHOTOS[s[2]]||PHOTO_FALLBACK}
 function card(s,i){var c=C[s[0]],photo=servicePhoto(s);return '<button class="card photo-card" data-i="'+i+'" style="--service-bg:'+c[1]+';--service-accent:'+c[2]+'"><span class="service-photo"><img src="'+photo+'" alt="'+esc(s[2])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=PHOTO_FALLBACK"></span><span class="service-copy"><h3>'+esc(s[2])+'</h3><p>'+esc(s[3])+'</p><span class="cat" style="background:'+c[2]+'">'+c[0]+'</span>'+(P[s[2]]?'<span class="pr">'+esc(P[s[2]])+'</span>':"")+'</span><em style="color:'+c[2]+'">›</em></button>'}
 function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(function(s,i){if(cat!=="all"&&s[0]!==cat)return;if(q&&(s[2]+" "+s[3]).toLowerCase().indexOf(q)<0)return;n++;h+=card(s,i)});$("all").innerHTML=h||'<div class="empty">No service found. Try another word, or WhatsApp us and ask.</div>';$("cnt").textContent=n}
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
-function show(v){if(!$(v))v="home";["home","services","prices","reviews","updates","print","pay","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":v==="pay"?"Pay online – ":v==="prices"?"Price list 2026-27 – ":v==="booking"?"Book a visit – ":v==="reviews"?"Customer reviews – ":v==="updates"?"Latest updates – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
+function show(v){if(!$(v))v="home";["home","queue","documents","services","prices","reviews","updates","print","pay","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":v==="pay"?"Pay online – ":v==="prices"?"Price list 2026-27 – ":v==="booking"?"Book a visit – ":v==="reviews"?"Customer reviews – ":v==="updates"?"Latest updates – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
 function go(v){location.hash=v==="home"?"":v;show(v)}
 function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";$("dl").innerHTML=s[4].map(function(k){return "<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");var pb=e.target.closest("[data-pay]");if(pb){$("pnote").value="Print "+pb.dataset.pay;upd();go("pay");return}
@@ -770,5 +770,40 @@ chips();list();show(location.hash.slice(1));
 })();
 </script>
 
-</body>
+<script>
+(function(){
+ "use strict";
+ const lists={
+  pan:["Aadhaar card / valid identity proof","Address proof (if required)","Date of birth proof (if required)","Recent photograph and signature (for applicable forms)","Active mobile number for OTP"],
+  ration:["Existing ration card (if available)","Aadhaar cards of family members","Address proof","Family relationship details","Mobile number linked for OTP (if required)"],
+  scholarship:["Student Aadhaar card","Current academic year admission / bonafide proof","Previous examination marksheet","Bank passbook with account details","Income certificate (if required)","Caste certificate (if applicable)","Residence certificate (if required)","Institution details and active mobile number"],
+  labour:["Aadhaar card","Bank passbook","Passport-size photograph","Mobile number","Residence proof (if required)","Work / occupation details or supporting proof as required"],
+  certificate:["Aadhaar card or identity proof","Address / residence proof","Supporting document for the certificate purpose","Applicant photograph (if required)","Mobile number for OTP"],
+  online:["Aadhaar or other identity proof","Recent photograph and signature (as per size rules)","Educational certificates / marksheets","Category / income / residence certificates (if applicable)","Active mobile number and email","Application / registration details"],
+  print:["Original file on phone, email or USB drive","Final document in PDF / image format","Required paper size and number of copies","Print colour preference (black & white / colour)"]
+ };
+ const names={pan:"PAN Card",ration:"Ration Card",scholarship:"Scholarship",labour:"Labour Card",certificate:"Certificate",online:"Online Form",print:"Printing & Xerox"};
+ const select=document.getElementById("ac-doc-service"),list=document.getElementById("ac-doc-checklist"),progress=document.getElementById("ac-doc-progress"),status=document.getElementById("ac-doc-status");
+ const phone="917077630139";
+ function draw(){
+  const key=select.value,items=lists[key]||[];
+  if(!key){list.innerHTML='<div class="empty">Select a service to see its document checklist.</div>';progress.textContent="";return;}
+  list.innerHTML=items.map((item,i)=>'<label style="display:flex;align-items:flex-start;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px"><input type="checkbox" data-doc-index="'+i+'" style="margin-top:4px;accent-color:#2563eb"><span>'+item+'</span></label>').join("");
+  updateProgress();
+ }
+ function updateProgress(){
+  const boxes=[...list.querySelectorAll("input[type=checkbox]")],done=boxes.filter(x=>x.checked).length;
+  progress.textContent=done+" of "+boxes.length+" documents ready · "+(boxes.length?Math.round(done/boxes.length*100):0)+"%";
+ }
+ select.addEventListener("change",function(){status.textContent="";draw();});
+ list.addEventListener("change",updateProgress);
+ document.getElementById("ac-doc-reset").addEventListener("click",function(){list.querySelectorAll("input[type=checkbox]").forEach(x=>x.checked=false);updateProgress();status.textContent="Checklist reset.";});
+ document.getElementById("ac-doc-whatsapp").addEventListener("click",function(){
+  const key=select.value;if(!key){status.textContent="Please select a service first.";return;}
+  const boxes=[...list.querySelectorAll("input[type=checkbox]")],ready=boxes.filter(x=>x.checked).map(x=>lists[key][Number(x.dataset.docIndex)]),missing=boxes.filter(x=>!x.checked).map(x=>lists[key][Number(x.dataset.docIndex)]);
+  const message="Hello Arpit Communication! My document readiness for "+names[key]+":\n\nReady:\n"+(ready.length?ready.map(x=>"✓ "+x).join("\n"):"None selected")+"\n\nStill to arrange:\n"+(missing.length?missing.map(x=>"• "+x).join("\n"):"All checklist items ticked")+"\n\nPlease confirm the final official document requirements.";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");status.textContent="Checklist prepared in WhatsApp. Please review and send it.";
+ });
+})();
+</script>\n</body>
 </html>
