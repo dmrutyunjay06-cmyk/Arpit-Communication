@@ -217,6 +217,20 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 @media(prefers-reduced-motion:reduce){.card,.feature-card,.asb-item,.whatsapp-float,.hero .b.g{transition:none}}
 
 
+/* AI support and real-work portfolio */
+.ac-support{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin:22px 0}
+.ac-chat-log{display:grid;gap:10px;max-height:300px;overflow:auto;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+.ac-chat-msg{padding:11px 14px;border-radius:14px;max-width:92%;line-height:1.55;font-size:14px;white-space:pre-wrap}
+.ac-chat-msg.bot{background:var(--card);border:1px solid var(--line);justify-self:start}
+.ac-chat-msg.user{background:var(--ink);color:#fff;justify-self:end}
+.ac-chat-compose{display:flex;gap:8px;align-items:center}.ac-chat-compose input{flex:1;min-width:0}
+.ac-chat-quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ac-portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.ac-portfolio-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ac-portfolio-card img{display:block;width:100%;height:210px;object-fit:cover;background:var(--bg)}
+.ac-portfolio-copy{padding:14px}.ac-portfolio-copy b{display:block;margin-bottom:5px}.ac-portfolio-copy p{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:560px){.ac-chat-compose{align-items:stretch;flex-direction:column}.ac-chat-compose button{width:100%}.ac-portfolio-card img{height:190px}}
+
 /* AC Smart Assistant, Creative Studio and Customer Activity Wall */
 .ac-smart,.ac-studio{margin:34px 0;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
 .ac-feature-head{margin-bottom:18px}.ac-feature-head h2{font-size:clamp(24px,3vw,31px);font-weight:800;letter-spacing:-.7px;margin:5px 0}.ac-feature-head p,.ac-help-text,.ac-studio-cta p,.ac-wall-intro{color:var(--mute);font-size:13px;margin:0}
@@ -284,6 +298,13 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
    <p id="ac-assist-status" role="status" class="ac-help-text">Choose a service to prepare your guided enquiry.</p>
   </div>
  </section>
+ <section class="ac-support" aria-labelledby="ac-support-title">
+  <div class="ac-feature-head"><span class="eb">INSTANT CUSTOMER HELP</span><h2 id="ac-support-title">AI Customer Support</h2><p>Ask about services, documents, shop timings or how to contact us.</p></div>
+  <div class="ac-chat-quick" aria-label="Suggested questions"><button class="x ac-chat-prompt" type="button" data-question="What documents do I need for PAN Card?">PAN documents</button><button class="x ac-chat-prompt" type="button" data-question="What are your shop timings?">Shop timings</button><button class="x ac-chat-prompt" type="button" data-question="How can I check service charges?">Service charges</button></div>
+  <div id="ac-chat-log" class="ac-chat-log" role="log" aria-live="polite"><div class="ac-chat-msg bot">Hello! I’m the Arpit Communication help assistant. Ask me a question or choose a suggested topic. For official eligibility and exact fees, please confirm with our team.</div></div>
+  <form id="ac-chat-form" class="ac-chat-compose"><input id="ac-chat-input" class="search" maxlength="240" autocomplete="off" placeholder="Type your question…" aria-label="Type your question"><button class="b g" type="submit">Send</button></form>
+  <p class="ac-help-text" id="ac-chat-note">Automated help for common questions. For anything specific, contact our team on WhatsApp.</p><a class="x" href="https://wa.me/917077630139" target="_blank" rel="noopener">Talk to our team on WhatsApp ↗</a>
+ </section>
  <section class="ac-studio" aria-labelledby="ac-studio-title">
   <div class="ac-feature-head"><span class="eb">IDEAS INTO DESIGNS</span><h2 id="ac-studio-title">Creative Studio Showcase</h2><p>Creative support for your events, business and social media.</p></div>
   <div class="ac-studio-grid">
@@ -292,6 +313,14 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
    <article class="ac-art art-social"><span>▶ SOCIAL CONTENT</span><b>Social Media<br>Creatives</b><small>Instagram · Reels cover · Thumbnails</small></article>
   </div>
   <div class="ac-studio-cta"><div><b>Have a design idea?</b><p>Send your requirement and our team will discuss the details with you.</p></div><button class="b g" id="ac-design-request" type="button">Request a creative design →</button></div>
+ </section>
+ <section class="ac-studio" aria-labelledby="ac-portfolio-title">
+  <div class="ac-feature-head"><span class="eb">SELECTED PROJECTS</span><h2 id="ac-portfolio-title">Real Work Portfolio</h2><p>A look at Arpit Communication’s existing brand and website creative assets.</p></div>
+  <div class="ac-portfolio-grid">
+   <article class="ac-portfolio-card"><a href="home-banner.webp" target="_blank" rel="noopener"><img src="home-banner.webp" alt="Arpit Communication website banner design" loading="lazy"></a><div class="ac-portfolio-copy"><b>Website Banner Design</b><p>Arpit Communication · Website visual</p></div></article>
+   <article class="ac-portfolio-card"><a href="logo.jpg" target="_blank" rel="noopener"><img src="logo.jpg" alt="Arpit Communication brand logo" loading="lazy"></a><div class="ac-portfolio-copy"><b>Brand Identity &amp; Logo</b><p>Arpit Communication · Brand asset</p></div></article>
+  </div>
+  <div class="ac-studio-cta"><div><b>Want your project featured here?</b><p>Send your banner, poster, logo or design work to our team.</p></div><a class="b g" href="https://wa.me/917077630139?text=Hello%20Arpit%20Communication%2C%20I%20want%20to%20share%20a%20project%20for%20the%20portfolio." target="_blank" rel="noopener">Submit a project ↗</a></div>
  </section>
  <div class="sh"><div><div class="eb">CUSTOMER ACTIVITY WALL</div><h2>From the Arpit Communication desk</h2></div><button data-go="updates">See all updates →</button></div>
  <div class="ac-wall-intro">Offers, important announcements and latest updates from our team — all in one place.</div>
@@ -681,6 +710,7 @@ chips();list();show(location.hash.slice(1));
  "WELCOME TO ARPIT COMMUNICATION":"ଅର୍ପିତ କମ୍ୟୁନିକେସନ୍‌କୁ ସ୍ୱାଗତ","Get friendly assistance with PAN cards, certificates, scholarships, online forms, printing and more at Mitrapur.":"ମିତ୍ରପୁରରେ ପାନ୍ କାର୍ଡ, ସାର୍ଟିଫିକେଟ୍, ସ୍କଲାରସିପ୍, ଅନଲାଇନ୍ ଫର୍ମ, ପ୍ରିଣ୍ଟିଂ ଓ ଅନ୍ୟାନ୍ୟ ସେବା ପାଇଁ ସହଜ ସହାୟତା ପାଆନ୍ତୁ।","Shop hours:":"ଦୋକାନ ସମୟ:","Daily, 9 AM – 8 PM":"ପ୍ରତିଦିନ, ସକାଳ ୯ଟା – ରାତି ୮ଟା","Call:":"କଲ୍ କରନ୍ତୁ:","Explore website":"ୱେବସାଇଟ୍ ଦେଖନ୍ତୁ","💬 WhatsApp Support":"💬 WhatsApp ସହାୟତା","What to bring":"କଣ ଆଣିବେ","Usual documents. Exact requirements can vary by service, scheme and current government rules. Confirm with the shop before applying.":"ସାଧାରଣତଃ ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ। ସେବା, ଯୋଜନା ଓ ସରକାରୀ ନିୟମ ଅନୁସାରେ ଆବଶ୍ୟକତା ବଦଳିପାରେ। ଆବେଦନ ପୂର୍ବରୁ ଦୋକାନରେ ନିଶ୍ଚିତ କରନ୍ତୁ।","📘 Service guide · How to proceed":"📘 ସେବା ଗାଇଡ୍ · କିପରି ଆଗକୁ ବଢ଼ିବେ","Contact the shop to confirm current eligibility, required documents and fees.":"ବର୍ତ୍ତମାନର ଯୋଗ୍ୟତା, ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ ଓ ଫିସ୍ ଜାଣିବା ପାଇଁ ଦୋକାନକୁ ଯୋଗାଯୋଗ କରନ୍ତୁ।","Bring the original documents and clear copies or photos as requested.":"ମୂଳ ଡକ୍ୟୁମେଣ୍ଟ ସହ ଆବଶ୍ୟକ ଅନୁସାରେ ସ୍ପଷ୍ଟ ଫଟୋକପି କିମ୍ବା ଫଟୋ ଆଣନ୍ତୁ।","Check every detail carefully before final submission or payment.":"ଶେଷ ଦାଖଲ କିମ୍ବା ପେମେଣ୍ଟ ପୂର୍ବରୁ ସମସ୍ତ ତଥ୍ୟ ଭଲଭାବେ ଯାଞ୍ଚ କରନ୍ତୁ।","Keep the application/reference number and acknowledgement for future tracking.":"ପରେ ଟ୍ରାକ୍ କରିବା ପାଇଁ ଆବେଦନ/ରେଫରେନ୍ସ ନମ୍ବର ଓ ରସିଦ୍ ରଖନ୍ତୁ।","💬 Ask on WhatsApp":"💬 WhatsApp ରେ ପଚାରନ୍ତୁ","⬆ Upload a file to print":"⬆ ପ୍ରିଣ୍ଟ ପାଇଁ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ","📄 Upload documents & request service":"📄 ଡକ୍ୟୁମେଣ୍ଟ ଅପଲୋଡ୍ କରି ସେବା ଅନୁରୋଧ କରନ୍ତୁ"
  };
  Object.assign(M,{
+ "AI Customer Support":"AI ଗ୍ରାହକ ସହାୟତା","INSTANT CUSTOMER HELP":"ତୁରନ୍ତ ଗ୍ରାହକ ସହାୟତା","Ask about services, documents, shop timings or how to contact us.":"ସେବା, ଡକ୍ୟୁମେଣ୍ଟ, ଦୋକାନ ସମୟ କିମ୍ବା ଯୋଗାଯୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ।","PAN documents":"PAN ଡକ୍ୟୁମେଣ୍ଟ","Shop timings":"ଦୋକାନ ସମୟ","Service charges":"ସେବା ଦର","Type your question…":"ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ…","Send":"ପଠାନ୍ତୁ","Automated help for common questions. For anything specific, contact our team on WhatsApp.":"ସାଧାରଣ ପ୍ରଶ୍ନ ପାଇଁ ସ୍ୱୟଂଚାଳିତ ସହାୟତା। ବିଶେଷ ସୂଚନା ପାଇଁ WhatsApp ରେ ଆମ ଟିମ୍‌କୁ ଯୋଗାଯୋଗ କରନ୍ତୁ।","Talk to our team on WhatsApp ↗":"WhatsApp ରେ ଆମ ଟିମ୍ ସହ କଥା ହୁଅନ୍ତୁ ↗","SELECTED PROJECTS":"ଚୟନିତ ପ୍ରୋଜେକ୍ଟ","Real Work Portfolio":"ପ୍ରକୃତ କାର୍ଯ୍ୟ ପୋର୍ଟଫୋଲିଓ","A look at Arpit Communication’s existing brand and website creative assets.":"ଅର୍ପିତ କମ୍ୟୁନିକେସନ୍‌ର ବର୍ତ୍ତମାନର ବ୍ରାଣ୍ଡ ଓ ୱେବସାଇଟ୍ ଡିଜାଇନ୍ କାମର ଝଲକ।","Website Banner Design":"ୱେବସାଇଟ୍ ବ୍ୟାନର୍ ଡିଜାଇନ୍","Brand Identity & Logo":"ବ୍ରାଣ୍ଡ ପରିଚୟ ଓ ଲୋଗୋ","Want your project featured here?":"ଆପଣଙ୍କ ପ୍ରୋଜେକ୍ଟ ଏଠାରେ ଦେଖାଇବାକୁ ଚାହୁଁଛନ୍ତି କି?","Send your banner, poster, logo or design work to our team.":"ଆପଣଙ୍କ ବ୍ୟାନର୍, ପୋଷ୍ଟର୍, ଲୋଗୋ କିମ୍ବା ଡିଜାଇନ୍ କାମ ଆମ ଟିମ୍‌କୁ ପଠାନ୍ତୁ।","Submit a project ↗":"ପ୍ରୋଜେକ୍ଟ ପଠାନ୍ତୁ ↗","Website visual":"ୱେବସାଇଟ୍ ଡିଜାଇନ୍","Brand asset":"ବ୍ରାଣ୍ଡ ଡିଜାଇନ୍",
  "Document Checker":"ଡକ୍ୟୁମେଣ୍ଟ ଯାଞ୍ଚ","DOCUMENT READY CHECKER":"ଡକ୍ୟୁମେଣ୍ଟ ପ୍ରସ୍ତୁତି ଯାଞ୍ଚ","Check before you visit":"ଆସିବା ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ","Choose your service and tick the documents you already have. This checklist is a preparation guide; exact requirements can vary by application and official rules.":"ଆପଣଙ୍କ ସେବା ବାଛନ୍ତୁ ଏବଂ ଯେଉଁ ଡକ୍ୟୁମେଣ୍ଟ ଆପଣଙ୍କ ପାଖରେ ଅଛି, ସେଗୁଡ଼ିକୁ ଚିହ୍ନ ଦିଅନ୍ତୁ। ଏହା କେବଳ ପ୍ରସ୍ତୁତି ପାଇଁ ଏକ ତାଲିକା; ଆବେଦନ ଓ ସରକାରୀ ନିୟମ ଅନୁସାରେ ଆବଶ୍ୟକତା ବଦଳିପାରେ।",
  "Select service":"ସେବା ବାଛନ୍ତୁ","Choose a service":"ଏକ ସେବା ବାଛନ୍ତୁ","PAN Card":"ପାନ୍ କାର୍ଡ","Ration Card":"ରାସନ୍ କାର୍ଡ","Scholarship":"ଛାତ୍ରବୃତ୍ତି","Labour Card":"ଶ୍ରମିକ କାର୍ଡ","Certificate":"ପ୍ରମାଣପତ୍ର","Online Form / Admission / Exam":"ଅନଲାଇନ୍ ଫର୍ମ / ନାମଲେଖା / ପରୀକ୍ଷା","Printing & Xerox":"ପ୍ରିଣ୍ଟିଂ ଓ ଜେରକ୍ସ",
  "Select a service to see its document checklist.":"ଡକ୍ୟୁମେଣ୍ଟ ତାଲିକା ଦେଖିବା ପାଇଁ ଏକ ସେବା ବାଛନ୍ତୁ।","Send checklist to WhatsApp":"WhatsApp ରେ ତାଲିକା ପଠାନ୍ତୁ","Reset checklist":"ତାଲିକା ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ","This tool helps you prepare. It does not verify eligibility or replace the official department's document list. Please confirm before submitting.":"ଏହି ସୁବିଧା ଆପଣଙ୍କୁ ପ୍ରସ୍ତୁତିରେ ସାହାଯ୍ୟ କରେ। ଏହା ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରେନାହିଁ କିମ୍ବା ସରକାରୀ ବିଭାଗର ଡକ୍ୟୁମେଣ୍ଟ ତାଲିକାର ବିକଳ୍ପ ନୁହେଁ। ଦାଖଲ ପୂର୍ବରୁ ନିଶ୍ଚିତ କରନ୍ତୁ।",
@@ -812,5 +842,27 @@ chips();list();show(location.hash.slice(1));
   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");status.textContent="Checklist prepared in WhatsApp. Please review and send it.";
  });
 })();
-</script>\n</body>
+</script>\n<script>
+(function(){
+ "use strict";
+ const form=document.getElementById("ac-chat-form"),input=document.getElementById("ac-chat-input"),log=document.getElementById("ac-chat-log");
+ if(!form||!input||!log)return;
+ const answers=[
+  {keys:["pan","ପାନ"],en:"For a PAN application, keep Aadhaar or valid ID proof, address proof and date-of-birth proof ready where applicable. A recent photo/signature and an OTP-enabled mobile may also be needed. Requirements depend on the application type.",or:"PAN ଆବେଦନ ପାଇଁ ଆଧାର କିମ୍ବା ବୈଧ ପରିଚୟ ପ୍ରମାଣ, ଠିକଣା ପ୍ରମାଣ ଓ ଜନ୍ମତାରିଖ ପ୍ରମାଣ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ। ଆବେଦନ ଅନୁସାରେ ଫଟୋ, ସ୍ୱାକ୍ଷର ଓ OTP ଆସୁଥିବା ମୋବାଇଲ୍ ମଧ୍ୟ ଦରକାର ହୋଇପାରେ।"},
+  {keys:["ration","ରାସନ"],en:"For ration card work, keep the existing ration card if available, Aadhaar cards of family members, address proof and relevant family details. Please confirm the exact list with the shop.",or:"ରାସନ୍ କାର୍ଡ କାମ ପାଇଁ ପୁରୁଣା ରାସନ୍ କାର୍ଡ (ଥିଲେ), ପରିବାର ସଦସ୍ୟଙ୍କ ଆଧାର, ଠିକଣା ପ୍ରମାଣ ଓ ପରିବାର ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ ରଖନ୍ତୁ। ଠିକ୍ ତାଲିକା ଦୋକାନରେ ନିଶ୍ଚିତ କରନ୍ତୁ।"},
+  {keys:["scholarship","ଛାତ୍ରବୃତ୍ତି","ସ୍କଲାର"],en:"Scholarship applications commonly need student Aadhaar, current admission proof, marksheets, bank passbook and applicable income, caste or residence certificates. The exact list depends on the scheme.",or:"ଛାତ୍ରବୃତ୍ତି ଆବେଦନ ପାଇଁ ସାଧାରଣତଃ ଛାତ୍ରଙ୍କ ଆଧାର, ଚଳିତ ବର୍ଷର ଆଡମିଶନ୍ ପ୍ରମାଣ, ମାର୍କସିଟ୍, ବ୍ୟାଙ୍କ ପାସବୁକ୍ ଓ ଯୋଜନା ଅନୁସାରେ ଆୟ, ଜାତି କିମ୍ବା ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର ଦରକାର ହୋଇପାରେ।"},
+  {keys:["labour","ଶ୍ରମିକ"],en:"For labour card assistance, keep Aadhaar, bank passbook, passport-size photo, mobile number and relevant residence or occupation proof ready. Requirements vary by scheme.",or:"ଶ୍ରମିକ କାର୍ଡ ସହାୟତା ପାଇଁ ଆଧାର, ବ୍ୟାଙ୍କ ପାସବୁକ୍, ପାସପୋର୍ଟ ସାଇଜ୍ ଫଟୋ, ମୋବାଇଲ୍ ନମ୍ବର ଓ ଆବଶ୍ୟକ ଅନୁସାରେ ବାସସ୍ଥାନ କିମ୍ବା କାର୍ଯ୍ୟ ପ୍ରମାଣ ରଖନ୍ତୁ।"},
+  {keys:["time","timing","open","hours","ସମୟ","କେତେବେଳେ"],en:"Our listed shop hours are Monday to Sunday, 9:00 AM to 8:00 PM. Please call before visiting on holidays.",or:"ଆମ ଦୋକାନର ସମୟ ସୋମବାରରୁ ରବିବାର, ସକାଳ ୯ଟାରୁ ରାତି ୮ଟା। ଛୁଟିଦିନରେ ଆସିବା ପୂର୍ବରୁ ଫୋନ୍ କରନ୍ତୁ।"},
+  {keys:["price","charge","fee","cost","ଦର","ଟଙ୍କା","ଫିସ୍"],en:"You can check the Prices page for listed service charges. Government fees may be separate and final charges can vary by work type. Please confirm before starting.",or:"ସେବା ଦର ଦେଖିବା ପାଇଁ Prices ପୃଷ୍ଠା ଖୋଲନ୍ତୁ। ସରକାରୀ ଫିସ୍ ଅଲଗା ହୋଇପାରେ ଏବଂ କାମ ଅନୁସାରେ ଶେଷ ଦର ବଦଳିପାରେ। କାମ ଆରମ୍ଭ ପୂର୍ବରୁ ନିଶ୍ଚିତ କରନ୍ତୁ।"},
+  {keys:["contact","phone","call","whatsapp","ଯୋଗାଯୋଗ","ଫୋନ୍"],en:"Call or WhatsApp us at +91 70776 30139. We’re happy to help with your service enquiry.",or:"+୯୧ ୭୦୭୭୬ ୩୦୧୩୯ ନମ୍ବରରେ ଫୋନ୍ କିମ୍ବା WhatsApp କରନ୍ତୁ। ଆପଣଙ୍କ ସେବା ସମ୍ବନ୍ଧୀୟ ପ୍ରଶ୍ନରେ ଆମେ ସାହାଯ୍ୟ କରିବୁ।"},
+  {keys:["document","documents","କାଗଜ","ଡକ୍ୟୁମେଣ୍ଟ"],en:"Open the Document Checker on this website, choose your service and tick the documents you already have. It is a preparation guide; please confirm official requirements before applying.",or:"ଏହି ୱେବସାଇଟ୍‌ର Document Checker ଖୋଲନ୍ତୁ, ସେବା ବାଛନ୍ତୁ ଓ ଆପଣଙ୍କ ପାଖରେ ଥିବା ଡକ୍ୟୁମେଣ୍ଟକୁ ଚିହ୍ନ ଦିଅନ୍ତୁ। ଏହା ପ୍ରସ୍ତୁତି ପାଇଁ ମାତ୍ର; ଆବେଦନ ପୂର୍ବରୁ ସରକାରୀ ଆବଶ୍ୟକତା ନିଶ୍ଚିତ କରନ୍ତୁ।"}
+ ];
+ function add(t,who){const n=document.createElement("div");n.className="ac-chat-msg "+who;n.textContent=t;log.appendChild(n);log.scrollTop=log.scrollHeight;}
+ function reply(q){const s=q.toLowerCase(),od=document.documentElement.lang==="or",hit=answers.find(x=>x.keys.some(k=>s.includes(k)));if(hit)return od?hit.or:hit.en;return od?"ଏହି ପ୍ରଶ୍ନ ପାଇଁ ଆମ ଟିମ୍‌ର ସହାୟତା ନିଅନ୍ତୁ। WhatsApp ରେ ମେସେଜ୍ କରନ୍ତୁ କିମ୍ବା +୯୧ ୭୦୭୭୬ ୩୦୧୩୯ ନମ୍ବରକୁ ଫୋନ୍ କରନ୍ତୁ।":"I don’t have a verified answer for that yet. Please message our team on WhatsApp or call +91 70776 30139.";}
+ function ask(q){q=(q||"").trim();if(!q)return;add(q,"user");add(reply(q),"bot");}
+ form.addEventListener("submit",e=>{e.preventDefault();ask(input.value);input.value="";input.focus();});
+ document.querySelectorAll(".ac-chat-prompt").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.question||b.textContent)));
+})();
+</script>
+</body>
 </html>
