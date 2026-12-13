@@ -112,7 +112,8 @@
       box.prepend(panel);
     }catch(e){console.warn("Rewards balance unavailable:",e.message);}
   }
-\n  async function renderOrders(orders, admin) {
+
+  async function renderOrders(orders, admin) {
     const box = $("account-content");
     if (!orders.length) { box.innerHTML = '<div class="ac-locker-head"><h3>My Digital Locker</h3></div><p>No orders yet. Choose a service and submit your documents to get started.</p>'; return; }
     const ids = orders.map(o=>o.id);
@@ -267,7 +268,8 @@
       form.reset();await refreshQueue();
     }catch(err){msg.textContent=err.message||"Could not request a token.";}
   });
-\n  async function addAdminDashboard(){
+
+  async function addAdminDashboard(){
     const box=document.createElement("section");box.className="admin-panel";box.innerHTML="<h3>Admin dashboard · Orders, Reviews &amp; Updates</h3><h3>Review moderation</h3><div id='admin-reviews'>Loading…</div><h3>Publish an update or offer</h3><form id='announcement-form'><label class='fl'>Title<input name='title' required maxlength='100'></label><label class='fl'>Message<textarea name='message' required maxlength='700' rows='3'></textarea></label><button class='b g' type='submit'>Publish update</button><p id='announcement-message'></p></form><div id='admin-announcements'></div>";
     $("account-content").appendChild(box);
     try{
@@ -278,7 +280,8 @@
       qbox.innerHTML+=(tokens||[]).map(t=>'<div class="admin-row"><b>#'+safe(t.token_number)+' · '+safe(t.customer_name)+'</b><small>'+safe(t.mobile)+' · '+safe(t.service_name)+' · '+safe(t.status)+'</small><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="x" data-token="'+safe(t.id)+'" data-token-status="serving">Now serving</button><button class="x" data-token="'+safe(t.id)+'" data-token-status="done">Complete</button><button class="x" data-token="'+safe(t.id)+'" data-token-status="cancelled">Cancel</button></div></div>').join("")||"<p>No active tokens.</p>";
       box.appendChild(qbox);
       qbox.querySelectorAll("[data-token]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("service_tokens").update({status:b.dataset.tokenStatus}).eq("id",b.dataset.token);if(r.error)alert(r.error.message);else await openDashboard();b.disabled=false;});
-\n      const [rv,up,orders]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100),supabase.from("orders").select("id,status,service_name,customer_name,mobile,created_at").order("created_at",{ascending:false}).limit(500)]);
+
+      const [rv,up,orders]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100),supabase.from("orders").select("id,status,service_name,customer_name,mobile,created_at").order("created_at",{ascending:false}).limit(500)]);
       if(rv.error)throw rv.error;if(up.error)throw up.error;if(orders.error)throw orders.error;
       const allOrders=orders.data||[];const summary=document.createElement("div");summary.className="admin-stats";const total=document.createElement("div");total.className="admin-stat";total.innerHTML="<b>"+allOrders.length+"</b><small>Total orders</small>";summary.appendChild(total);Object.entries(statuses).forEach(([key,label])=>{const n=document.createElement("div");n.className="admin-stat";n.innerHTML="<b>"+allOrders.filter(o=>o.status===key).length+"</b><small>"+safe(label)+"</small>";summary.appendChild(n)});box.appendChild(summary);
       const exportButton=document.createElement("button");exportButton.className="x";exportButton.textContent="Export orders CSV";exportButton.onclick=()=>{const rows=[["Order ID","Customer","Mobile","Service","Status","Created"],...allOrders.map(o=>[o.id,o.customer_name,o.mobile,o.service_name,statuses[o.status]||o.status,o.created_at])];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="arpit-orders.csv";a.click();URL.revokeObjectURL(url)};box.appendChild(exportButton);
