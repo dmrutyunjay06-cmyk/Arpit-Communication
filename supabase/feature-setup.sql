@@ -149,3 +149,9 @@ $$;
 drop trigger if exists ac_order_completed_rewards on public.orders;
 create trigger ac_order_completed_rewards after insert or update of status on public.orders
 for each row execute function public.ac_award_order_points();
+
+-- Public queue display exposes token number and status only (no customer names or mobile numbers).
+drop policy if exists "Public view token queue numbers" on public.service_tokens;
+create policy "Public view token queue numbers" on public.service_tokens
+  for select to anon using (status in ('waiting','serving'));
+grant select (token_number,status) on public.service_tokens to anon;
