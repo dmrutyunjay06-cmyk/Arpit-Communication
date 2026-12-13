@@ -229,7 +229,7 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 .ac-studio-cta{margin-top:16px;padding:18px 20px;border-radius:17px;background:var(--note);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.ac-studio-cta b{font-size:15px}.ac-studio-cta p{margin-top:4px}.ac-wall-intro{margin:-7px 0 14px}
 @media(max-width:700px){.ac-studio-grid{grid-template-columns:1fr}.ac-art{min-height:150px}.ac-studio-cta .b{width:100%;justify-content:center}}
 
-</style>
+\n.ac-token-number{display:inline-flex;min-width:74px;justify-content:center;padding:8px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:23px;font-weight:900}.ac-reward-panel{background:linear-gradient(125deg,#102d52,#1d5c91);color:#fff;border-radius:18px;padding:18px;margin:12px 0}.ac-reward-panel h3{color:#fff}.ac-reward-panel p{color:#dcecff;margin:4px 0}.ac-reward-points{font-size:30px;font-weight:900;color:#b9d9ff}.ac-locker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}\n</style>
   <meta name="google-site-verification" content="nKhedq0xMaQZG3e_BNsR7Ooxo6e9Lgr8d9b1i3z5ecc" />
 </head>
 <body>
@@ -238,7 +238,7 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
   <button class="brand" data-go="home" aria-label="Arpit Communication home"><img class="mark" src="logo.jpg" alt="" width="44" height="44"><span><span class="bn" style="display:block;line-height:1.3">ARPIT COMMUNICATION</span><span class="bs">DIGITAL SEVA KENDRA</span></span></button>
   <div class="acts"><button class="theme-toggle" id="language-toggle" type="button">ଓଡ଼ିଆ</button><button class="theme-toggle" id="account-btn" type="button">Customer login</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">🌙 Dark</button><a class="pill call" href="tel:+917077630139" aria-label="Call +91-7077630139">📞<span><small>CALL THE SHOP</small><b>+91-7077630139</b></span></a><a class="pill wa" target="_blank" rel="noopener" href="https://wa.me/917077630139">💬 WhatsApp</a></div>
  </div>
- <nav><button data-go="home">Home</button><button data-go="services">Services</button><button data-go="prices">Prices</button><button data-go="reviews">Reviews</button><button data-go="updates">Updates</button><button data-go="print">Upload &amp; print</button><button data-go="pay">Pay</button><button data-go="visit">Visit us</button></nav>
+ <nav><button data-go="home">Home</button><button data-go="queue">Queue &amp; Token</button><button data-go="services">Services</button><button data-go="prices">Prices</button><button data-go="reviews">Reviews</button><button data-go="updates">Updates</button><button data-go="print">Upload &amp; print</button><button data-go="pay">Pay</button><button data-go="visit">Visit us</button></nav>
 </div></header>
 
 <main>
@@ -311,7 +311,15 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 </div></section>
 
 
-<section id="reviews" class="pg" hidden><div class="w">
+
+<section id="queue" class="pg" hidden><div class="w"><div class="eb">SMART TOKEN SYSTEM</div><h1>Smart Token &amp; Queue</h1><p>Request a service token before visiting Arpit Communication.</p><div class="two">
+<form class="box" id="ac-token-form"><h3>Get your queue token</h3>
+<label class="fl">Your name<input class="search" name="name" required maxlength="80" placeholder="Full name"></label>
+<label class="fl">Mobile number<input class="search" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile"></label>
+<label class="fl">Service<select class="search" name="service" required><option value="">Choose service</option><option>PAN Card</option><option>Ration Card</option><option>Scholarship</option><option>Labour Card</option><option>Certificate</option><option>Online Form</option><option>Printing &amp; Xerox</option><option>Other</option></select></label>
+<button class="b g" type="submit">Request token</button><p id="ac-token-message" role="status"></p></form>
+<div class="box"><div class="eb">LIVE QUEUE</div><h3>Now Serving</h3><div id="ac-now-serving" style="font-size:42px;font-weight:900;color:var(--brick)">—</div><p id="ac-queue-summary">Queue information will appear here.</p><button class="x" id="ac-queue-refresh" type="button">Refresh queue</button></div></div>
+<div class="box"><h3>How it works</h3><ol class="how"><li><b>Request a token</b>Enter your name, mobile and required service.</li><li><b>Keep your token number</b>Show it when you arrive at the shop.</li><li><b>Watch Now Serving</b>Check this page for queue progress.</li></ol><p style="margin-top:16px;font-size:12px;color:var(--mute)">Token requests are subject to shop confirmation. A token does not guarantee a fixed waiting time.</p></div></div></section>\n<section id="reviews" class="pg" hidden><div class="w">
  <div class="eb">CUSTOMER FEEDBACK</div><h1>Reviews from our customers.</h1><p>Read customer feedback or share your experience.</p>
  <div id="public-reviews" class="pl"><div class="box">Loading reviews…</div></div>
  <form class="box" id="review-form"><h3>Share your experience</h3><div class="fg"><label class="fl">Your name<input class="search" name="name" required maxlength="80"></label><label class="fl">Rating<select class="search" name="rating" required><option value="5">★★★★★ – Excellent</option><option value="4">★★★★ – Very good</option><option value="3">★★★ – Good</option><option value="2">★★ – Fair</option><option value="1">★ – Poor</option></select></label></div><label class="fl">Your review<textarea class="search" name="message" rows="3" required minlength="8" maxlength="700"></textarea></label><button class="b g" type="submit">Submit review</button><p id="review-message" role="status"></p></form>
