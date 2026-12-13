@@ -136,16 +136,34 @@
     const date=r.created_at?new Date(r.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
     return '<article class="feature-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>'+safe(r.customer_name)+'</b><span class="stars" aria-label="'+safe(r.rating)+' out of 5 stars">'+stars+'</span></div><p>'+safe(r.message)+'</p><small style="color:var(--mute)">'+safe(date)+'</small></article>';
   }
+  function renderReviewSummary(target,data){
+    if(!target)return;
+    if(!data.length){target.innerHTML='<div class="box">No reviews yet. Be the first to share your experience.</div>';return;}
+    const avg=(data.reduce((sum,r)=>sum+Number(r.rating||0),0)/data.length).toFixed(1);
+    target.innerHTML='<button type="button" class="feature-card review-summary" style="width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px" aria-label="View all customer reviews"><span><b style="display:block;font-size:19px">⭐ '+avg+' / 5</b><span style="display:block;color:var(--mute);margin-top:5px">'+data.length+' customer review'+(data.length===1?'':'s')+'</span><small style="display:block;margin-top:8px;color:var(--brick);font-weight:700">Click to view all reviews →</small></span><span aria-hidden="true" style="font-size:30px">💬</span></button>';
+    target.querySelector("button").addEventListener("click",()=>openAllReviews(data,avg));
+  }
+  function openAllReviews(data,avg){
+    let dialog=$("all-reviews-dialog");
+    if(!dialog){
+      dialog=document.createElement("dialog");dialog.id="all-reviews-dialog";dialog.className="portal-dialog";
+      dialog.innerHTML='<button type="button" class="x" id="close-all-reviews" style="float:right">Close ✕</button><div class="eb">CUSTOMER FEEDBACK</div><h2>All customer reviews</h2><div id="all-reviews-summary"></div><div id="all-reviews-list" style="display:grid;gap:12px;margin-top:16px"></div>';
+      document.body.appendChild(dialog);
+      dialog.querySelector("#close-all-reviews").addEventListener("click",()=>dialog.close());
+    }
+    dialog.querySelector("#all-reviews-summary").innerHTML='<div class="box"><b style="font-size:22px">⭐ '+avg+' / 5</b><p style="margin:5px 0 0">'+data.length+' customers shared their reviews.</p></div>';
+    dialog.querySelector("#all-reviews-list").innerHTML=data.map(reviewCard).join("");
+    if(!dialog.open)dialog.showModal();
+  }
   async function loadPublicContent(){
     const homeReviews=$("home-review-preview"),publicReviews=$("public-reviews"),homeUpdates=$("home-update-preview"),publicUpdates=$("public-updates");
     if(publicSupabase){
       try{
-        const {data,error}=await publicSupabase.from("reviews").select("id,customer_name,rating,message,created_at").order("created_at",{ascending:false}).limit(30);
+        const {data,error}=await publicSupabase.from("reviews").select("id,customer_name,rating,message,created_at").order("created_at",{ascending:false}).limit(500);
         if(error)throw error;
-        const cards=(data||[]).map(reviewCard).join("");
-        const empty='<div class="box">No published reviews yet. Be the first to share your experience.</div>';
-        if(homeReviews)homeReviews.innerHTML=cards||"";
-        if(publicReviews)publicReviews.innerHTML=cards||empty;
+        const reviews=data||[];
+        renderReviewSummary(homeReviews,reviews);
+        renderReviewSummary(publicReviews,reviews);
       }catch(e){
         if(homeReviews)homeReviews.innerHTML='<div class="box">Customer reviews are temporarily unavailable.</div>';
         if(publicReviews)publicReviews.innerHTML='<div class="box">Customer reviews are temporarily unavailable.</div>';
@@ -202,7 +220,7 @@
   }
   $("review-form")?.addEventListener("submit",async e=>{
     e.preventDefault();const form=e.currentTarget,v=new FormData(form);$("review-message").textContent="Submitting review…";
-    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:true});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is now published and visible to everyone.";}catch(err){$("review-message").textContent=err.message;}
+    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:true});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is now published and visible to everyone.";await loadPublicContent();}catch(err){$("review-message").textContent=err.message;}
   });
 
   window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard};
