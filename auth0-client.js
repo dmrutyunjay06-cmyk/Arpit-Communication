@@ -8,7 +8,7 @@
   const ROLE_CLAIM = "https://arpit-communication.app/roles";
   const $ = (id) => document.getElementById(id);
   const statuses = {received:"Received",reviewing:"Under review",documents_required:"Documents required",in_progress:"In progress",completed:"Completed",rejected:"Rejected"};
-  let auth0 = null, supabase = null, currentService = "", busy = false, setupPromise = null, notificationTimer = null, previousAnnouncement = null, previousStatuses = {};
+  let auth0 = null, supabase = null, publicSupabase = null, currentService = "", busy = false, setupPromise = null, notificationTimer = null, previousAnnouncement = null, previousStatuses = {};
   const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const say = (el, msg) => { if (el) el.textContent = msg; };
   const configured = () => !SUPABASE_URL.includes("YOUR_PROJECT_REF") && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY");
@@ -51,6 +51,7 @@
       }
       if (!window.supabase?.createClient) throw new Error("Supabase library did not load.");
       if (configured()) {
+        publicSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {accessToken});
       }
       if (await auth0.isAuthenticated()) await signedIn();
@@ -130,6 +131,39 @@
   }
 
 
+  function reviewCard(r){
+    const stars="★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating));
+    const date=r.created_at?new Date(r.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
+    return '<article class="feature-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>'+safe(r.customer_name)+'</b><span class="stars" aria-label="'+safe(r.rating)+' out of 5 stars">'+stars+'</span></div><p>'+safe(r.message)+'</p><small style="color:var(--mute)">'+safe(date)+'</small></article>';
+  }
+  async function loadPublicContent(){
+    const homeReviews=$("home-review-preview"),publicReviews=$("public-reviews"),homeUpdates=$("home-update-preview"),publicUpdates=$("public-updates");
+    if(publicSupabase){
+      try{
+        const {data,error}=await publicSupabase.from("reviews").select("id,customer_name,rating,message,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
+        if(error)throw error;
+        const cards=(data||[]).map(reviewCard).join("");
+        const empty='<div class="box">No published reviews yet. Be the first to share your experience.</div>';
+        if(homeReviews)homeReviews.innerHTML=cards||"";
+        if(publicReviews)publicReviews.innerHTML=cards||empty;
+      }catch(e){
+        if(homeReviews)homeReviews.innerHTML='<div class="box">Customer reviews are temporarily unavailable.</div>';
+        if(publicReviews)publicReviews.innerHTML='<div class="box">Customer reviews are temporarily unavailable.</div>';
+        console.warn("Could not load public reviews:",e.message);
+      }
+      try{
+        const {data,error}=await publicSupabase.from("announcements").select("id,title,message,created_at").eq("active",true).order("created_at",{ascending:false}).limit(6);
+        if(error)throw error;
+        const cards=(data||[]).map(a=>'<article class="feature-card"><h3>'+safe(a.title)+'</h3><p>'+safe(a.message)+'</p><small style="color:var(--mute)">'+safe(a.created_at?new Date(a.created_at).toLocaleDateString():"")+'</small></article>').join("");
+        if(homeUpdates)homeUpdates.innerHTML=cards;
+        if(publicUpdates)publicUpdates.innerHTML=cards||'<div class="box">No updates at the moment.</div>';
+      }catch(e){console.warn("Could not load announcements:",e.message);}
+    }else{
+      if(homeReviews)homeReviews.innerHTML="";
+      if(publicReviews)publicReviews.innerHTML='<div class="box">Reviews are not configured yet.</div>';
+    }
+  }
+
   function beginLiveNotifications(){
     if(notificationTimer)clearInterval(notificationTimer);
     notificationTimer=setInterval(async()=>{
@@ -161,14 +195,14 @@
       const exportButton=document.createElement("button");exportButton.className="x";exportButton.textContent="Export orders CSV";exportButton.onclick=()=>{const rows=[["Order ID","Customer","Mobile","Service","Status","Created"],...allOrders.map(o=>[o.id,o.customer_name,o.mobile,o.service_name,statuses[o.status]||o.status,o.created_at])];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="arpit-orders.csv";a.click();URL.revokeObjectURL(url)};box.appendChild(exportButton);
       $("admin-reviews").innerHTML=(rv.data||[]).map(r=>'<div class="admin-row"><b>'+safe(r.customer_name)+' · '+safe(r.rating)+'/5</b><p>'+safe(r.message)+'</p><button class="x" data-review="'+safe(r.id)+'" data-approved="'+(!r.approved)+'">'+(r.approved?"Hide review":"Approve review")+'</button></div>').join("")||"<p>No reviews yet.</p>";
       $("admin-announcements").innerHTML=(up.data||[]).map(a=>'<div class="admin-row"><b>'+safe(a.title)+'</b><p>'+safe(a.message)+'</p><button class="x" data-ann="'+safe(a.id)+'" data-active="'+(!a.active)+'">'+(a.active?"Unpublish":"Publish")+'</button></div>').join("");
-      box.querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("reviews").update({approved:b.dataset.approved==="true"}).eq("id",b.dataset.review);if(r.error)alert(r.error.message);else await openDashboard();b.disabled=false;});
+      box.querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("reviews").update({approved:b.dataset.approved==="true"}).eq("id",b.dataset.review);if(r.error)alert(r.error.message);else{await loadPublicContent();await openDashboard();}b.disabled=false;});
       box.querySelectorAll("[data-ann]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("announcements").update({active:b.dataset.active==="true"}).eq("id",b.dataset.ann);if(r.error)alert(r.error.message);else await openDashboard();b.disabled=false;});
       $("announcement-form").onsubmit=async e=>{e.preventDefault();const v=new FormData(e.currentTarget);const r=await supabase.from("announcements").insert({title:String(v.get("title")).trim(),message:String(v.get("message")).trim(),active:true});if(r.error){$("announcement-message").textContent=r.error.message;return;}e.currentTarget.reset();$("announcement-message").textContent="Published successfully.";await openDashboard();};
     }catch(e){box.insertAdjacentHTML("beforeend",'<p class="admin-row">Admin tools could not load: '+safe(e.message)+'</p>');}
   }
   $("review-form")?.addEventListener("submit",async e=>{
     e.preventDefault();const form=e.currentTarget,v=new FormData(form);$("review-message").textContent="Submitting review…";
-    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is waiting for admin approval.";}catch(err){$("review-message").textContent=err.message;}
+    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review was submitted and will appear after approval.";}catch(err){$("review-message").textContent=err.message;}
   });
 
   window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard};
