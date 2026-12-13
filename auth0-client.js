@@ -100,14 +100,26 @@
       if(admin) await addAdminDashboard();
     } catch (e) { say($("account-content"), e.message); }
   }
-  async function renderOrders(orders, admin) {
+
+  async function renderRewards(sub){
+    const box=$("account-content");if(!box||!supabase)return;
+    try{
+      const {data,error}=await supabase.from("ac_rewards_ledger").select("points").eq("auth0_sub",sub).limit(500);
+      if(error)throw error;
+      const total=(data||[]).reduce((n,r)=>n+Number(r.points||0),0);
+      const panel=document.createElement("section");panel.className="ac-reward-panel";
+      panel.innerHTML='<div class="eb" style="color:#b9d9ff">AC REWARDS CLUB</div><h3>Your reward balance</h3><div class="ac-reward-points">'+safe(total)+' points</div><p>Earn 10 points for every completed service order.</p><small>Ask at the shop about redeeming your points.</small>';
+      box.prepend(panel);
+    }catch(e){console.warn("Rewards balance unavailable:",e.message);}
+  }
+\n  async function renderOrders(orders, admin) {
     const box = $("account-content");
-    if (!orders.length) { box.textContent = "No orders yet. Choose a service and submit your documents to get started."; return; }
+    if (!orders.length) { box.innerHTML = '<div class="ac-locker-head"><h3>My Digital Locker</h3></div><p>No orders yet. Choose a service and submit your documents to get started.</p>'; return; }
     const ids = orders.map(o=>o.id);
     const {data:docs,error} = await supabase.from("documents").select("order_id,id,original_name,size_bytes").in("order_id",ids);
     if (error) throw error;
     const counts={}; (docs||[]).forEach(d=>counts[d.order_id]=(counts[d.order_id]||0)+1);
-    box.innerHTML=orders.map(o=>'<article class="order-item"><div class="order-head"><b>'+safe(o.service_name)+'</b><span class="order-status">'+safe(statuses[o.status]||o.status)+'</span></div><small>Order '+safe(o.id)+' · '+safe(o.customer_name)+' · '+safe(o.mobile)+' · '+safe(new Date(o.created_at).toLocaleString())+' · '+(counts[o.id]||0)+' file(s)</small><p>'+safe(o.notes||"No additional notes")+'</p><div class="order-actions"><button class="x" data-docs="'+safe(o.id)+'">View / download documents</button><button class="x" data-receipt="'+safe(o.id)+'">Print receipt</button>'+(admin?'<select data-status="'+safe(o.id)+'">'+Object.keys(statuses).map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+statuses[s]+'</option>').join("")+'</select><button class="x" data-save="'+safe(o.id)+'">Update status</button>':"")+'</div></article>').join("");
+    box.innerHTML='<div class="ac-locker-head"><div><div class="eb">PRIVATE CUSTOMER AREA</div><h3>My Digital Locker</h3><small style="color:var(--mute)">Your service history and uploaded documents</small></div></div>'+orders.map(o=>'<article class="order-item"><div class="order-head"><b>'+safe(o.service_name)+'</b><span class="order-status">'+safe(statuses[o.status]||o.status)+'</span></div><small>Order '+safe(o.id)+' · '+safe(o.customer_name)+' · '+safe(o.mobile)+' · '+safe(new Date(o.created_at).toLocaleString())+' · '+(counts[o.id]||0)+' file(s)</small><p>'+safe(o.notes||"No additional notes")+'</p><div class="order-actions"><button class="x" data-docs="'+safe(o.id)+'">View / download documents</button><button class="x" data-receipt="'+safe(o.id)+'">Print receipt</button>'+(admin?'<select data-status="'+safe(o.id)+'">'+Object.keys(statuses).map(s=>'<option value="'+s+'" '+(o.status===s?'selected':'')+'>'+statuses[s]+'</option>').join("")+'</select><button class="x" data-save="'+safe(o.id)+'">Update status</button>':"")+'</div></article>').join("");
     box.querySelectorAll("[data-docs]").forEach(b=>b.addEventListener("click",()=>downloadDocs(b.dataset.docs)));
     box.querySelectorAll("[data-receipt]").forEach(b=>b.addEventListener("click",()=>printReceipt(orders.find(o=>String(o.id)===b.dataset.receipt))));
     box.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",async()=>{
@@ -229,11 +241,44 @@
     say($("notify-status"),p==="granted"?"Notifications enabled. Keep the website open for live updates.":"Notifications were not enabled.");
   });
 
-  async function addAdminDashboard(){
+
+  async function refreshQueue(){
+    const serving=$("ac-now-serving"),summary=$("ac-queue-summary");
+    if(!serving||!publicSupabase)return;
+    try{
+      const {data,error}=await publicSupabase.from("service_tokens").select("token_number,status").in("status",["serving","waiting"]).order("token_number",{ascending:true}).limit(100);
+      if(error)throw error;
+      const rows=data||[],current=rows.find(x=>x.status==="serving");
+      serving.textContent=current?String(current.token_number).padStart(3,"0"):"—";
+      summary.textContent=rows.filter(x=>x.status==="waiting").length+" customer(s) waiting.";
+    }catch(e){summary.textContent="Queue is not configured yet. Please contact the shop.";}
+  }
+  $("ac-queue-refresh")?.addEventListener("click",refreshQueue);
+  $("ac-token-form")?.addEventListener("submit",async e=>{
+    e.preventDefault();const form=e.currentTarget,msg=$("ac-token-message"),v=new FormData(form);
+    try{
+      await startSetup();
+      if(!auth0||!(await auth0.isAuthenticated())){msg.textContent="Please sign in with Customer login first, then request your token.";await login();return;}
+      if(!supabase)throw new Error("Queue service is not configured yet.");
+      const claims=await auth0.getIdTokenClaims();
+      const {data,error}=await supabase.from("service_tokens").insert({auth0_sub:claims.sub,customer_name:String(v.get("name")).trim(),mobile:String(v.get("mobile")).trim(),service_name:String(v.get("service")),status:"waiting"}).select("token_number").single();
+      if(error)throw error;
+      msg.innerHTML='Your token: <span class="ac-token-number">'+safe(data.token_number)+'</span><br>Show this number at the shop.';
+      form.reset();await refreshQueue();
+    }catch(err){msg.textContent=err.message||"Could not request a token.";}
+  });
+\n  async function addAdminDashboard(){
     const box=document.createElement("section");box.className="admin-panel";box.innerHTML="<h3>Admin dashboard · Orders, Reviews &amp; Updates</h3><h3>Review moderation</h3><div id='admin-reviews'>Loading…</div><h3>Publish an update or offer</h3><form id='announcement-form'><label class='fl'>Title<input name='title' required maxlength='100'></label><label class='fl'>Message<textarea name='message' required maxlength='700' rows='3'></textarea></label><button class='b g' type='submit'>Publish update</button><p id='announcement-message'></p></form><div id='admin-announcements'></div>";
     $("account-content").appendChild(box);
     try{
-      const [rv,up,orders]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100),supabase.from("orders").select("id,status,service_name,customer_name,mobile,created_at").order("created_at",{ascending:false}).limit(500)]);
+
+      const {data:tokens,error:tokenError}=await supabase.from("service_tokens").select("id,token_number,customer_name,mobile,service_name,status").in("status",["waiting","serving"]).order("token_number",{ascending:true}).limit(100);
+      if(tokenError)throw tokenError;
+      const qbox=document.createElement("div");qbox.className="admin-panel";qbox.innerHTML="<h3>Smart Token Queue</h3>";
+      qbox.innerHTML+=(tokens||[]).map(t=>'<div class="admin-row"><b>#'+safe(t.token_number)+' · '+safe(t.customer_name)+'</b><small>'+safe(t.mobile)+' · '+safe(t.service_name)+' · '+safe(t.status)+'</small><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="x" data-token="'+safe(t.id)+'" data-token-status="serving">Now serving</button><button class="x" data-token="'+safe(t.id)+'" data-token-status="done">Complete</button><button class="x" data-token="'+safe(t.id)+'" data-token-status="cancelled">Cancel</button></div></div>').join("")||"<p>No active tokens.</p>";
+      box.appendChild(qbox);
+      qbox.querySelectorAll("[data-token]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await supabase.from("service_tokens").update({status:b.dataset.tokenStatus}).eq("id",b.dataset.token);if(r.error)alert(r.error.message);else await openDashboard();b.disabled=false;});
+\n      const [rv,up,orders]=await Promise.all([supabase.from("reviews").select("id,customer_name,rating,message,approved").order("created_at",{ascending:false}).limit(100),supabase.from("announcements").select("id,title,message,active").order("created_at",{ascending:false}).limit(100),supabase.from("orders").select("id,status,service_name,customer_name,mobile,created_at").order("created_at",{ascending:false}).limit(500)]);
       if(rv.error)throw rv.error;if(up.error)throw up.error;if(orders.error)throw orders.error;
       const allOrders=orders.data||[];const summary=document.createElement("div");summary.className="admin-stats";const total=document.createElement("div");total.className="admin-stat";total.innerHTML="<b>"+allOrders.length+"</b><small>Total orders</small>";summary.appendChild(total);Object.entries(statuses).forEach(([key,label])=>{const n=document.createElement("div");n.className="admin-stat";n.innerHTML="<b>"+allOrders.filter(o=>o.status===key).length+"</b><small>"+safe(label)+"</small>";summary.appendChild(n)});box.appendChild(summary);
       const exportButton=document.createElement("button");exportButton.className="x";exportButton.textContent="Export orders CSV";exportButton.onclick=()=>{const rows=[["Order ID","Customer","Mobile","Service","Status","Created"],...allOrders.map(o=>[o.id,o.customer_name,o.mobile,o.service_name,statuses[o.status]||o.status,o.created_at])];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="arpit-orders.csv";a.click();URL.revokeObjectURL(url)};box.appendChild(exportButton);
