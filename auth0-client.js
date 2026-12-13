@@ -140,7 +140,7 @@
     const homeReviews=$("home-review-preview"),publicReviews=$("public-reviews"),homeUpdates=$("home-update-preview"),publicUpdates=$("public-updates");
     if(publicSupabase){
       try{
-        const {data,error}=await publicSupabase.from("reviews").select("id,customer_name,rating,message,created_at").eq("approved",true).order("created_at",{ascending:false}).limit(30);
+        const {data,error}=await publicSupabase.from("reviews").select("id,customer_name,rating,message,created_at").order("created_at",{ascending:false}).limit(30);
         if(error)throw error;
         const cards=(data||[]).map(reviewCard).join("");
         const empty='<div class="box">No published reviews yet. Be the first to share your experience.</div>';
@@ -202,7 +202,7 @@
   }
   $("review-form")?.addEventListener("submit",async e=>{
     e.preventDefault();const form=e.currentTarget,v=new FormData(form);$("review-message").textContent="Submitting review…";
-    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:false});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review was submitted and will appear after approval.";}catch(err){$("review-message").textContent=err.message;}
+    try{await startSetup();if(!supabase)throw new Error("Reviews are not configured yet.");const r=await supabase.from("reviews").insert({auth0_sub:null,customer_name:String(v.get("name")).trim(),rating:Number(v.get("rating")),message:String(v.get("message")).trim(),approved:true});if(r.error)throw r.error;form.reset();$("review-message").textContent="Thank you! Your review is now published and visible to everyone.";}catch(err){$("review-message").textContent=err.message;}
   });
 
   window.ACAuth={login:()=>login(),signup:()=>login("signup"),logout,openDashboard};
