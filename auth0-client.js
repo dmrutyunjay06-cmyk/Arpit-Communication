@@ -96,7 +96,7 @@
       let q = supabase.from("orders").select("id,service_name,customer_name,mobile,notes,status,created_at").order("created_at",{ascending:false}).limit(300);
       if (!admin) q = q.eq("auth0_sub", claims.sub);
       const {data,error} = await q; if (error) throw error;
-      await renderOrders(data || [], admin);
+      await renderOrders(data || [], admin); await renderRewards(claims.sub);
       if(admin) await addAdminDashboard();
     } catch (e) { say($("account-content"), e.message); }
   }
