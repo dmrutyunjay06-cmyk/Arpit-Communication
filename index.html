@@ -216,6 +216,19 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 @media(max-width:600px){.hero{margin-top:22px;padding:30px 22px}.hero h1{font-size:clamp(32px,10vw,43px)}.hero:after{right:-190px;top:-170px}}
 @media(prefers-reduced-motion:reduce){.card,.feature-card,.asb-item,.whatsapp-float,.hero .b.g{transition:none}}
 
+
+/* AC Smart Assistant, Creative Studio and Customer Activity Wall */
+.ac-smart,.ac-studio{margin:34px 0;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.ac-feature-head{margin-bottom:18px}.ac-feature-head h2{font-size:clamp(24px,3vw,31px);font-weight:800;letter-spacing:-.7px;margin:5px 0}.ac-feature-head p,.ac-help-text,.ac-studio-cta p,.ac-wall-intro{color:var(--mute);font-size:13px;margin:0}
+.ac-assistant-box{max-width:720px;display:grid;gap:10px}.ac-assistant-box .fl{margin-top:4px}.ac-assistant-box .row{margin-top:5px}
+.ac-studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac-art{min-height:190px;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.ac-art:after{content:"";position:absolute;inset:auto -25px -65px auto;width:170px;height:170px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 18px #ffffff12,0 0 0 38px #ffffff0c;z-index:-1}
+.ac-art span{font-size:10px;font-weight:900;letter-spacing:1.2px}.ac-art b{font-size:23px;line-height:1.12}.ac-art small{font-size:11px;color:#ffffffd9}
+.art-event{background:linear-gradient(135deg,#173b76,#2563eb 60%,#69a7ff)}.art-brand{background:linear-gradient(135deg,#123f52,#087e8b 60%,#42b9ae)}.art-social{background:linear-gradient(135deg,#39235f,#7541a8 60%,#b17be0)}
+.ac-studio-cta{margin-top:16px;padding:18px 20px;border-radius:17px;background:var(--note);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.ac-studio-cta b{font-size:15px}.ac-studio-cta p{margin-top:4px}.ac-wall-intro{margin:-7px 0 14px}
+@media(max-width:700px){.ac-studio-grid{grid-template-columns:1fr}.ac-art{min-height:150px}.ac-studio-cta .b{width:100%;justify-content:center}}
+
 </style>
   <meta name="google-site-verification" content="nKhedq0xMaQZG3e_BNsR7Ooxo6e9Lgr8d9b1i3z5ecc" />
 </head>
@@ -260,7 +273,29 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
  <div class="grid" id="pop"></div>
  <div class="band" style="background:var(--card);border:1px solid var(--line);margin-bottom:0"><div><div class="eb">Upload &amp; print</div><h2>Send your file, collect your printout.</h2><p>Upload from your phone and skip the wait at the counter.</p></div><button class="b g" data-go="print">Upload a file →</button></div>
  <div class="band"><div><div class="eb">Visit Arpit Communication</div><h2>Help is just around the corner.</h2><p>Kulhapal, Kansa, Mitrapur, Baleshwar, Odisha</p><b>Monday to Sunday, 9 AM to 8 PM</b></div><a class="b g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Arpit+Communication+Kulhapal+Kansa+Mitrapur+Baleshwar+Odisha">◆ Open in Google Maps</a></div>
- <div class="sh"><div><div class="eb">CUSTOMER VOICES</div><h2>What customers say</h2></div><button data-go="reviews">Read reviews →</button></div><div id="home-review-preview" class="pl"></div><div class="sh"><div><div class="eb">LATEST FROM THE SHOP</div><h2>Updates &amp; offers</h2></div><button data-go="updates">See all →</button></div><div id="home-update-preview" class="pl"></div><div class="note">ⓘ <span>Requirements, eligibility, service availability and charges can vary. Check the current details for your service before submitting a form or making a payment.</span></div>
+ <div class="sh"><div><div class="eb">CUSTOMER VOICES</div><h2>What customers say</h2></div><button data-go="reviews">Read reviews →</button></div><div id="home-review-preview" class="pl"></div><section class="ac-smart" aria-labelledby="ac-smart-title">
+  <div class="ac-feature-head"><span class="eb">YOUR DIGITAL SEVA COMPANION</span><h2 id="ac-smart-title">AC Smart Assistant</h2><p>Tell us what you need. We’ll guide you to the right next step.</p></div>
+  <div class="ac-assistant-box">
+   <label class="fl" for="ac-assist-topic">What do you need help with?</label>
+   <select class="search" id="ac-assist-topic"><option value="">Choose a service</option><option>PAN Card</option><option>Ration Card</option><option>Scholarship</option><option>Labour Card</option><option>Certificate</option><option>Online Form Fill-up</option><option>Printing &amp; Xerox</option><option>Banner / Poster Design</option><option>Other service</option></select>
+   <label class="fl" for="ac-assist-detail">Tell us a little more (optional)</label>
+   <input class="search" id="ac-assist-detail" maxlength="180" placeholder="Example: I want to apply for a new PAN card">
+   <div class="row"><button class="b g" id="ac-assist-send" type="button">Get guidance on WhatsApp →</button><button class="x" id="ac-assist-services" type="button">Browse services</button></div>
+   <p id="ac-assist-status" role="status" class="ac-help-text">Choose a service to prepare your guided enquiry.</p>
+  </div>
+ </section>
+ <section class="ac-studio" aria-labelledby="ac-studio-title">
+  <div class="ac-feature-head"><span class="eb">IDEAS INTO DESIGNS</span><h2 id="ac-studio-title">Creative Studio Showcase</h2><p>Creative support for your events, business and social media.</p></div>
+  <div class="ac-studio-grid">
+   <article class="ac-art art-event"><span>🎉 EVENT CREATIONS</span><b>Event &amp; Festival<br>Posters</b><small>Celebrations · Invitations · Banners</small></article>
+   <article class="ac-art art-brand"><span>✦ BRAND IDENTITY</span><b>Logo &amp; Business<br>Design</b><small>Logo · Visiting card · Promotion</small></article>
+   <article class="ac-art art-social"><span>▶ SOCIAL CONTENT</span><b>Social Media<br>Creatives</b><small>Instagram · Reels cover · Thumbnails</small></article>
+  </div>
+  <div class="ac-studio-cta"><div><b>Have a design idea?</b><p>Send your requirement and our team will discuss the details with you.</p></div><button class="b g" id="ac-design-request" type="button">Request a creative design →</button></div>
+ </section>
+ <div class="sh"><div><div class="eb">CUSTOMER ACTIVITY WALL</div><h2>From the Arpit Communication desk</h2></div><button data-go="updates">See all updates →</button></div>
+ <div class="ac-wall-intro">Offers, important announcements and latest updates from our team — all in one place.</div>
+ <div id="home-update-preview" class="pl"></div><div class="note">ⓘ <span>Requirements, eligibility, service availability and charges can vary. Check the current details for your service before submitting a form or making a payment.</span></div>
 
  <section class="founder-section" aria-labelledby="founder-title">
   <div class="founder-copy">
@@ -700,5 +735,32 @@ chips();list();show(location.hash.slice(1));
 
 })();
 </script>
+
+<script>
+(function(){
+ "use strict";
+ const topic=document.getElementById("ac-assist-topic");
+ const detail=document.getElementById("ac-assist-detail");
+ const status=document.getElementById("ac-assist-status");
+ const send=document.getElementById("ac-assist-send");
+ const phone="917077630139";
+ if(send)send.addEventListener("click",function(){
+  const choice=topic?.value||"";
+  if(!choice){if(status)status.textContent="Please choose a service first.";topic?.focus();return;}
+  const extra=(detail?.value||"").trim();
+  const message="Hello Arpit Communication! I need guidance for: "+choice+(extra?"\nDetails: "+extra:"")+"\nPlease guide me about the next steps and required documents.";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");
+  if(status)status.textContent="Your guided enquiry is ready in WhatsApp. Please send it to the shop.";
+ });
+ document.getElementById("ac-assist-services")?.addEventListener("click",function(){
+  const nav=document.querySelector('[data-go="services"]');if(nav)nav.click();
+ });
+ document.getElementById("ac-design-request")?.addEventListener("click",function(){
+  const message="Hello Arpit Communication! I want to request a creative design.\nDesign type: (Banner / Poster / Logo / Social Media / Video Editing)\nPlease contact me with details.";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");
+ });
+})();
+</script>
+
 </body>
 </html>
