@@ -66,15 +66,16 @@ create policy "Admins update appointments" on public.appointments
   with check (public.is_arpit_admin());
 
 drop policy if exists "Public read approved reviews" on public.reviews;
-create policy "Public read approved reviews" on public.reviews
+drop policy if exists "Public read all reviews" on public.reviews;
+create policy "Public read all reviews" on public.reviews
   for select to anon, authenticated
-  using (approved = true or (((auth.jwt() ->> 'sub') = auth0_sub or public.is_arpit_admin())));
+  using (true);
 
 drop policy if exists "Customers submit own reviews" on public.reviews;
 drop policy if exists "Anyone can submit reviews" on public.reviews;
 create policy "Anyone can submit reviews" on public.reviews
   for insert to anon, authenticated
-  with check (auth0_sub is null and approved = false);
+  with check (auth0_sub is null and approved = true);
 
 drop policy if exists "Admins moderate reviews" on public.reviews;
 create policy "Admins moderate reviews" on public.reviews
