@@ -173,6 +173,19 @@ body.dark .portal-dialog,body.dark dialog{background:var(--card);color:var(--ink
 .home-brand-banner{margin:0 0 28px;border-radius:24px;overflow:hidden;background:transparent;border:1px solid rgba(37,99,235,.18);box-shadow:0 18px 42px rgba(16,42,67,.14);display:grid;place-items:center;min-height:160px}
 .home-brand-banner img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;object-position:center}
 @media(max-width:600px){.home-brand-banner{margin-bottom:22px;border-radius:18px;min-height:120px}.home-brand-banner img{max-height:210px}}
+
+.founder-section{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.8fr);align-items:center;gap:clamp(24px,5vw,64px);margin:34px 0 12px;padding:clamp(24px,5vw,54px);border:1px solid #c8e2f6;border-radius:28px;background:linear-gradient(130deg,#071b36 0%,#103e70 60%,#087e9b 100%);color:#fff;overflow:hidden;position:relative;box-shadow:0 22px 55px rgba(8,42,83,.18)}
+.founder-section:before{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:12%;top:-230px;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025);pointer-events:none}
+.founder-copy{position:relative;z-index:1;max-width:570px}
+.founder-kicker{font-size:.76rem;letter-spacing:2px;font-weight:800;color:#9de8ff}
+.founder-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:12px 0;color:#fff;letter-spacing:-1.5px}
+.founder-copy h3{font-size:clamp(23px,3vw,32px);margin:20px 0 4px;color:#fff}
+.founder-role{font-weight:750;color:#aeeaff;margin:0 0 14px}
+.founder-copy p:not(.founder-role){color:#e0f0ff;line-height:1.75}
+.founder-contact{display:inline-flex;margin-top:14px;text-decoration:none;color:#073653!important}
+.founder-photo-wrap{position:relative;z-index:1;justify-self:center;align-self:end;width:min(100%,390px);height:clamp(280px,38vw,430px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:220px 220px 24px 24px;background:radial-gradient(ellipse at 50% 25%,#c8eeff,#77b8e5 60%,#1d5b91);border:1px solid rgba(255,255,255,.38);box-shadow:0 20px 45px rgba(0,0,0,.22)}
+.founder-photo-wrap img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+@media(max-width:700px){.founder-section{grid-template-columns:1fr;text-align:center;padding:26px 20px 0;gap:12px}.founder-photo-wrap{width:min(82%,310px);height:310px}.founder-contact{justify-content:center}}
 /* Signature refresh: Arpit Communication */
 :root{--bg:#eef4fb;--card:#ffffff;--ink:#102a43;--brick:#2563eb;--sage:#0b7895;--gold:#b9e5ff;--mint:#e1f4ff}
 body{background:radial-gradient(ellipse at 12% 8%,rgba(37,99,235,.09),transparent 30%),radial-gradient(ellipse at 92% 24%,rgba(14,165,233,.08),transparent 28%),var(--bg)}
@@ -260,6 +273,18 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
  <div class="eb">NEWS &amp; ANNOUNCEMENTS</div><h1>Latest updates &amp; offers.</h1><p>Important service updates, application reminders and special offers from Arpit Communication.</p>
  <div id="public-updates" class="pl"><div class="box">Loading latest updates…</div></div>
  <div class="eb" style="margin:28px 0 12px">SPECIAL OFFERS</div><div class="pl"><div class="offer"><h3>🎉 Online Service Offer</h3><p>Get <b>20% discount</b> on online work above ₹100.</p><small>Confirm eligible services and final charges at the counter.</small></div><div class="offer"><h3>🖨️ Bulk Xerox Offer</h3><p>Get <b>50% discount on Xerox</b> when you order more than 100 copies.</p><small>Offer applies to eligible Xerox orders. Confirm before placing your order.</small></div></div>
+
+ <section class="founder-section" aria-labelledby="founder-title">
+  <div class="founder-copy">
+   <span class="founder-kicker">THE PERSON BEHIND THE SERVICE</span>
+   <h2 id="founder-title">Meet the Founder</h2>
+   <h3>Arpit Dash</h3>
+   <p class="founder-role">Founder · Arpit Communication</p>
+   <p>Building a helpful digital service experience for our community. Connect · Communicate · Grow.</p>
+   <a class="b g founder-contact" href="https://wa.me/917077630139" target="_blank" rel="noopener">Connect on WhatsApp ↗</a>
+  </div>
+  <div class="founder-photo-wrap"><img src="founder.png" alt="Arpit Dash, Founder of Arpit Communication" loading="lazy" width="1120" height="1348"></div>
+ </section>
 </div></section>
 <section id="services" class="pg" hidden><div class="w">
  <div class="eb">Arpit Communication · Digital Seva Kendra</div>
