@@ -132,27 +132,53 @@
 
 
   function reviewCard(r){
-    const stars="★".repeat(Number(r.rating))+"☆".repeat(5-Number(r.rating));
+    const rating=Math.max(1,Math.min(5,Number(r.rating)||0));
+    const stars="★".repeat(rating)+"☆".repeat(5-rating);
     const date=r.created_at?new Date(r.created_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
-    return '<article class="feature-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>'+safe(r.customer_name)+'</b><span class="stars" aria-label="'+safe(r.rating)+' out of 5 stars">'+stars+'</span></div><p>'+safe(r.message)+'</p><small style="color:var(--mute)">'+safe(date)+'</small></article>';
+    return '<article class="feature-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><b>'+safe(r.customer_name)+'</b><span class="stars" aria-label="'+rating+' out of 5 stars">'+stars+'</span></div><p>'+safe(r.message)+'</p><small style="color:var(--mute)">'+safe(date)+'</small></article>';
+  }
+  function reviewStats(data){
+    const total=data.length,avg=total?(data.reduce((sum,r)=>sum+Number(r.rating||0),0)/total):0;
+    const bars=[5,4,3,2,1].map(n=>{
+      const count=data.filter(r=>Number(r.rating)===n).length;
+      const pct=total?Math.round(count/total*100):0;
+      return '<div style="display:grid;grid-template-columns:34px 1fr 34px;gap:9px;align-items:center;font-size:12px;margin:5px 0"><span>'+n+' ★</span><span style="height:8px;background:var(--line);border-radius:99px;overflow:hidden"><span style="display:block;height:100%;width:'+pct+'%;background:var(--brick);border-radius:99px"></span></span><span style="text-align:right;color:var(--mute)">'+count+'</span></div>';
+    }).join("");
+    return {avg:avg.toFixed(1),total,bars};
   }
   function renderReviewSummary(target,data){
     if(!target)return;
     if(!data.length){target.innerHTML='<div class="box">No reviews yet. Be the first to share your experience.</div>';return;}
-    const avg=(data.reduce((sum,r)=>sum+Number(r.rating||0),0)/data.length).toFixed(1);
-    target.innerHTML='<button type="button" class="feature-card review-summary" style="width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px" aria-label="View all customer reviews"><span><b style="display:block;font-size:19px">⭐ '+avg+' / 5</b><span style="display:block;color:var(--mute);margin-top:5px">'+data.length+' customer review'+(data.length===1?'':'s')+'</span><small style="display:block;margin-top:8px;color:var(--brick);font-weight:700">Click to view all reviews →</small></span><span aria-hidden="true" style="font-size:30px">💬</span></button>';
-    target.querySelector("button").addEventListener("click",()=>openAllReviews(data,avg));
+    const stats=reviewStats(data);
+    target.innerHTML='<button type="button" class="feature-card review-summary" style="width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px" aria-label="View all customer reviews"><span><b style="display:block;font-size:21px">⭐ '+stats.avg+' / 5</b><span style="display:block;color:var(--mute);margin-top:5px">'+stats.total+' customer review'+(stats.total===1?'':'s')+'</span><small style="display:block;margin-top:8px;color:var(--brick);font-weight:700">See rating breakdown & all reviews →</small></span><span aria-hidden="true" style="font-size:30px">💬</span></button>';
+    target.querySelector("button").addEventListener("click",()=>openAllReviews(data));
   }
-  function openAllReviews(data,avg){
+  function openAllReviews(data){
     let dialog=$("all-reviews-dialog");
     if(!dialog){
       dialog=document.createElement("dialog");dialog.id="all-reviews-dialog";dialog.className="portal-dialog";
-      dialog.innerHTML='<button type="button" class="x" id="close-all-reviews" style="float:right">Close ✕</button><div class="eb">CUSTOMER FEEDBACK</div><h2>All customer reviews</h2><div id="all-reviews-summary"></div><div id="all-reviews-list" style="display:grid;gap:12px;margin-top:16px"></div>';
+      dialog.innerHTML='<button type="button" class="x" id="close-all-reviews" style="float:right">Close ✕</button><div class="eb">CUSTOMER FEEDBACK</div><h2>Customer reviews</h2><div id="all-reviews-summary"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0"><input id="review-search" class="search" type="search" placeholder="Search reviews…"><select id="review-sort" class="search"><option value="newest">Newest first</option><option value="highest">Highest rating</option><option value="lowest">Lowest rating</option></select></div><select id="review-filter" class="search" style="margin-bottom:14px"><option value="all">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select><div id="all-reviews-list" style="display:grid;gap:12px"></div><div id="review-pagination" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px"></div>';
       document.body.appendChild(dialog);
       dialog.querySelector("#close-all-reviews").addEventListener("click",()=>dialog.close());
     }
-    dialog.querySelector("#all-reviews-summary").innerHTML='<div class="box"><b style="font-size:22px">⭐ '+avg+' / 5</b><p style="margin:5px 0 0">'+data.length+' customers shared their reviews.</p></div>';
-    dialog.querySelector("#all-reviews-list").innerHTML=data.map(reviewCard).join("");
+    const stats=reviewStats(data);
+    dialog.querySelector("#all-reviews-summary").innerHTML='<div class="box"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><b style="font-size:30px">⭐ '+stats.avg+'</b><span><b>'+stats.total+' reviews</b><small style="display:block;color:var(--mute)">Average customer rating</small></span></div><div style="margin-top:12px">'+stats.bars+'</div></div>';
+    const search=dialog.querySelector("#review-search"),sort=dialog.querySelector("#review-sort"),filter=dialog.querySelector("#review-filter");
+    let page=0;const pageSize=6;
+    const draw=()=>{
+      const term=search.value.trim().toLowerCase(),rating=filter.value;
+      let items=data.filter(r=>(rating==="all"||String(r.rating)===rating)&&(!term||(String(r.customer_name||"")+" "+String(r.message||"")).toLowerCase().includes(term)));
+      if(sort.value==="highest")items.sort((a,b)=>Number(b.rating)-Number(a.rating)||new Date(b.created_at)-new Date(a.created_at));
+      else if(sort.value==="lowest")items.sort((a,b)=>Number(a.rating)-Number(b.rating)||new Date(b.created_at)-new Date(a.created_at));
+      else items.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+      const pages=Math.max(1,Math.ceil(items.length/pageSize));page=Math.min(page,pages-1);
+      dialog.querySelector("#all-reviews-list").innerHTML=items.slice(page*pageSize,(page+1)*pageSize).map(reviewCard).join("")||'<div class="box">No reviews match your search.</div>';
+      dialog.querySelector("#review-pagination").innerHTML='<small style="color:var(--mute)">'+items.length+' result(s) · Page '+(page+1)+' of '+pages+'</small><span style="display:flex;gap:8px"><button class="x" id="review-prev" '+(page===0?'disabled':'')+'>Previous</button><button class="x" id="review-next" '+(page>=pages-1?'disabled':'')+'>Next</button></span>';
+      dialog.querySelector("#review-prev").onclick=()=>{page--;draw();};
+      dialog.querySelector("#review-next").onclick=()=>{page++;draw();};
+    };
+    [search,sort,filter].forEach(el=>el.addEventListener("input",()=>{page=0;draw();}));
+    draw();
     if(!dialog.open)dialog.showModal();
   }
   async function loadPublicContent(){
