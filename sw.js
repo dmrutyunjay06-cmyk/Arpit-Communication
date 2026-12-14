@@ -1,4 +1,4 @@
-const CACHE_NAME = "arpit-communication-v3";
+const CACHE_NAME = "arpit-communication-v4";
 const APP_SHELL = ["/", "/index.html", "/manifest.json", "/logo.jpg", "/favicon.png"];
 
 self.addEventListener("install", (event) => {
