@@ -17,6 +17,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Arpit Communication","description":"Digital Seva Kendra: forms, certificates, payments, recharge, tickets and printing.","telephone":"+91-7077630139","openingHours":"Mo-Su 09:00-20:00","address":{"@type":"PostalAddress","streetAddress":"Kulhapal, Kansa","addressLocality":"Mitrapur","addressRegion":"Odisha","addressCountry":"IN"}}</script>
 <style>
@@ -249,7 +251,77 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
 .ac-studio-cta{margin-top:16px;padding:18px 20px;border-radius:17px;background:var(--note);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.ac-studio-cta b{font-size:15px}.ac-studio-cta p{margin-top:4px}.ac-wall-intro{margin:-7px 0 14px}
 @media(max-width:700px){.ac-studio-grid{grid-template-columns:1fr}.ac-art{min-height:150px}.ac-studio-cta .b{width:100%;justify-content:center}}
 
-\n.ac-token-number{display:inline-flex;min-width:74px;justify-content:center;padding:8px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:23px;font-weight:900}.ac-reward-panel{background:linear-gradient(125deg,#102d52,#1d5c91);color:#fff;border-radius:18px;padding:18px;margin:12px 0}.ac-reward-panel h3{color:#fff}.ac-reward-panel p{color:#dcecff;margin:4px 0}.ac-reward-points{font-size:30px;font-weight:900;color:#b9d9ff}.ac-locker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}\n</style>
+\n.ac-token-number{display:inline-flex;min-width:74px;justify-content:center;padding:8px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:23px;font-weight:900}.ac-reward-panel{background:linear-gradient(125deg,#102d52,#1d5c91);color:#fff;border-radius:18px;padding:18px;margin:12px 0}.ac-reward-panel h3{color:#fff}.ac-reward-panel p{color:#dcecff;margin:4px 0}.ac-reward-points{font-size:30px;font-weight:900;color:#b9d9ff}.ac-locker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}\n
+/* Mobile-first performance and usability refinements */
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{overflow-x:hidden;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+header{padding-top:env(safe-area-inset-top)}
+.w{width:100%}
+.home-brand-banner img{content-visibility:auto}
+.founder-photo-wrap img,.service-photo img{height:100%;object-fit:cover}
+@media(max-width:700px){
+ .w{padding-left:16px;padding-right:16px}
+ .hd{padding-top:10px;align-items:center}
+ .bn{font-size:11px;letter-spacing:.9px}
+ .bs{font-size:8px;letter-spacing:.8px}
+ .mark{width:40px;height:40px}
+ .acts{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+ .acts .theme-toggle{min-height:40px;padding:8px 10px;font-size:11px}
+ .acts .wa{min-height:40px;padding:8px 11px;font-size:11px}
+ nav{gap:4px;padding:8px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+ nav button{min-height:40px;padding:9px 12px;font-size:12px}
+ .hero{margin:18px 0 18px;padding:28px 20px;border-radius:22px;min-height:0}
+ .hero h1{font-size:clamp(32px,9vw,42px);letter-spacing:-1px}
+ .hero p{font-size:14px;line-height:1.6}
+ .hero .row .b{min-height:46px;justify-content:center}
+ .home-brand-banner{margin:0 0 18px}
+ .trust{padding:16px;gap:12px}
+ .trust div{padding:0;min-width:0}
+ .sh{margin:28px 0 14px;gap:10px;align-items:center}
+ .sh h2{font-size:23px;line-height:1.2}
+ .grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .card{min-height:76px;padding:12px;gap:11px}
+ .ic{width:44px;height:44px}
+ .band,.app-download{padding:18px;border-radius:18px}
+ .band .b,.app-download .b{min-height:46px;justify-content:center}
+ .asb-grid{gap:8px}
+ .asb-item{min-width:0;overflow-wrap:anywhere}
+ .pg{padding-top:24px;scroll-margin-top:150px}
+ .pg h1{font-size:clamp(29px,8vw,38px)}
+ .box{padding:19px;border-radius:19px}
+ .fg{grid-template-columns:minmax(0,1fr)}
+ .two{grid-template-columns:minmax(0,1fr);gap:12px}
+ .search{min-height:46px}
+ .chip{min-height:38px}
+ .pl{grid-template-columns:minmax(0,1fr)}
+ .founder-section{grid-template-columns:minmax(0,1fr);overflow:hidden}
+ .founder-photo-wrap{max-width:100%;margin:0 auto}
+ .ac-chat-compose{gap:8px}
+ .ac-chat-compose .b{min-height:46px}
+ .whatsapp-float{bottom:calc(14px + env(safe-area-inset-bottom));right:14px}
+ dialog,.portal-dialog{max-height:calc(100dvh - 28px);overflow-y:auto;padding:20px}
+}
+@media(max-width:380px){
+ .w{padding-left:13px;padding-right:13px}
+ .hd{gap:6px}
+ .brand{gap:8px}
+ .bn{font-size:10px}
+ .acts .theme-toggle{padding:7px 8px}
+ .acts .wa{font-size:0;gap:0;width:40px;justify-content:center}
+ .hero{padding:24px 17px}
+ .asb-top{align-items:flex-start}
+ .asb-stamp{width:70px;height:70px;font-size:8px}
+ .asb-item{grid-template-columns:24px 1fr;padding:9px;min-height:92px}
+ .asb-item>span{font-size:20px}
+ .asb-item b{font-size:11px}
+ .asb-item small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
   <meta name="google-site-verification" content="nKhedq0xMaQZG3e_BNsR7Ooxo6e9Lgr8d9b1i3z5ecc" />
   <meta name="google-adsense-account" content="ca-pub-1568865396098149" />
 </head>
@@ -269,8 +341,8 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
   <h1>Digital services,<br>closer to home.</h1>
   <p>Get friendly help with forms, certificates, payments and everyday online services at Arpit Communication.</p>
   <div class="row"><button class="b g" data-go="services">Explore all services →</button><button class="b o" data-go="visit">Plan a visit</button></div>
- </div><div class="orb"><img class="lg" src="logo.jpg" alt="Arpit Communication logo – Connect, Communicate, Grow" width="168" height="168"><span>✓ <span class="n">39</span> service options</span></div></div>
- <section class="home-brand-banner" aria-label="Arpit Communication welcome banner"><img src="home-banner.webp1" alt="Arpit Communication – Connect, Communicate, Grow" loading="eager" fetchpriority="high" width="1024" height="1024"></section>
+ </div><div class="orb"><img class="lg" src="logo.jpg" alt="Arpit Communication logo – Connect, Communicate, Grow" width="168" height="168" decoding="async"><span>✓ <span class="n">39</span> service options</span></div></div>
+ <section class="home-brand-banner" aria-label="Arpit Communication welcome banner"><img src="home-banner.webp1" alt="Arpit Communication – Connect, Communicate, Grow" loading="eager" fetchpriority="high" decoding="async" width="1024" height="1024"></section>
  <section class="all-services-banner" aria-label="All digital services at one place">
   <div class="asb-top"><div><span class="asb-kicker">ARPIT COMMUNICATION · DIGITAL SEVA KENDRA</span><h2>All Digital Services<br><em>at One Place</em></h2><p>Your trusted local partner for everyday online services.</p></div><div class="asb-stamp">ONE STOP<br><b>DIGITAL</b><br>SERVICE</div></div>
   <div class="asb-grid">
@@ -335,7 +407,7 @@ header{backdrop-filter:blur(16px);background:rgba(255,255,255,.9);box-shadow:0 8
    <p>Building a helpful digital service experience for our community. Connect · Communicate · Grow.</p>
    <a class="b g founder-contact" href="https://wa.me/917077630139" target="_blank" rel="noopener">Connect on WhatsApp ↗</a>
   </div>
-  <div class="founder-photo-wrap"><img src="founder.png" alt="Arpit Dash, Founder of Arpit Communication" loading="lazy" width="1120" height="1348"></div>
+  <div class="founder-photo-wrap"><img src="founder.png" alt="Arpit Dash, Founder of Arpit Communication" loading="lazy" decoding="async" width="1120" height="1348"></div>
  </section>
 </div></section>
 
