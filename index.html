@@ -398,6 +398,22 @@ header{padding-top:env(safe-area-inset-top)}
  <div class="sh"><div><div class="eb">CUSTOMER ACTIVITY WALL</div><h2>From the Arpit Communication desk</h2></div><button data-go="updates">See all updates →</button></div>
  <div class="ac-wall-intro">Offers, important announcements and latest updates from our team — all in one place.</div>
  <div id="home-update-preview" class="pl"></div><div class="note">ⓘ <span>Requirements, eligibility, service availability and charges can vary. Check the current details for your service before submitting a form or making a payment.</span></div>
+ <section class="ac-2027-hub" aria-labelledby="ac-2027-title">
+  <div class="ac-2027-heading"><span class="eb">YOUR DIGITAL PARTNER · 2027</span><h2 id="ac-2027-title">A simpler way to get things done.</h2><p>Choose a service, prepare your documents and contact our team before visiting.</p></div>
+  <div class="ac-2027-actions">
+   <a href="tel:+917077630139"><span>☎</span><b>Call our team</b><small>Speak to us directly</small></a>
+   <a href="https://wa.me/917077630139?text=Hello%20Arpit%20Communication%2C%20please%20help%20me%20with%20a%20service." target="_blank" rel="noopener"><span>💬</span><b>WhatsApp support</b><small>Send your enquiry</small></a>
+   <button type="button" data-go="documents"><span>📋</span><b>Check documents</b><small>Prepare before visiting</small></button>
+   <button type="button" data-go="prices"><span>₹</span><b>View service charges</b><small>Check listed prices</small></button>
+  </div>
+ </section>
+ <section class="ac-faq" aria-labelledby="ac-faq-title">
+  <div class="eb">QUICK HELP</div><h2 id="ac-faq-title">Frequently asked questions</h2>
+  <details><summary>What are the shop timings?</summary><p>Our listed working hours are 9:00 AM to 8:00 PM, all days. Please call before visiting on holidays.</p></details>
+  <details><summary>What documents should I bring?</summary><p>Document requirements depend on the service and the official rules. Use our Document Checker as a preparation guide and confirm the final list with our team.</p></details>
+  <details><summary>Can I ask about a service before visiting?</summary><p>Yes. Call or WhatsApp <a href="https://wa.me/917077630139" target="_blank" rel="noopener">7077630139</a> and tell us which service you need.</p></details>
+  <details><summary>Are government fees included in service charges?</summary><p>Not always. Government fees may be separate. Please confirm the complete amount before the work begins.</p></details>
+ </section>
 
  <section class="founder-section" aria-labelledby="founder-title">
   <div class="founder-copy">
@@ -1001,5 +1017,16 @@ header nav button[aria-current=page]{background:#f5cf75;color:#071b38}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+<style id="ac-2027-upgrade">
+.ac-2027-hub{margin:30px 0;padding:clamp(20px,3vw,30px);border-radius:24px;background:linear-gradient(130deg,#071b38,#103b66);border:1px solid rgba(245,207,117,.42);color:#fff}
+.ac-2027-heading h2{color:#fff;font-size:clamp(24px,4vw,34px);margin:7px 0}.ac-2027-heading p{color:#d7e5f5;margin:0;max-width:650px;font-size:14px}
+.ac-2027-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:20px}
+.ac-2027-actions>a,.ac-2027-actions>button{display:grid;gap:5px;text-align:left;padding:15px;border-radius:15px;background:#f7faff;color:#10294b;border:1px solid #d9e6f5;min-width:0}
+.ac-2027-actions>a>span,.ac-2027-actions>button>span{font-size:23px}.ac-2027-actions b{font-size:13px}.ac-2027-actions small{font-size:11px;color:#5b6d83}
+.ac-faq{margin:34px 0 26px}.ac-faq h2{font-size:clamp(24px,4vw,32px);margin:6px 0 16px}.ac-faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px;margin:9px 0}.ac-faq summary{font-weight:750;cursor:pointer;color:var(--ink)}.ac-faq details p{margin:10px 0 0;color:var(--mute);font-size:13px;line-height:1.65}.ac-faq a{color:var(--brick);font-weight:700}
+@media(max-width:720px){.ac-2027-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.ac-2027-actions{grid-template-columns:1fr}}
+</style>
+
 </body>
 </html>
