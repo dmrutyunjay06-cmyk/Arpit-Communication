@@ -679,7 +679,7 @@ function list(){var q=$("q").value.trim().toLowerCase(),h="",n=0;S.forEach(funct
 function chips(){var h='<button class="chip" aria-pressed="'+(cat==="all")+'" data-c="all">All</button>';for(var k in C)h+='<button class="chip" aria-pressed="'+(cat===k)+'" data-c="'+k+'">'+C[k][0]+'</button>';$("chips").innerHTML=h}
 function show(v){if(!$(v))v="home";["home","documents","services","prices","reviews","updates","print","pay","visit"].forEach(function(s){$(s).hidden=s!==v});document.querySelectorAll("nav button").forEach(function(b){b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});window.scrollTo(0,0);document.title=(v==="services"?"Services – ":v==="visit"?"Visit us – ":v==="print"?"Upload & print – ":v==="pay"?"Pay online – ":v==="prices"?"Price list 2026-27 – ":v==="booking"?"Book a visit – ":v==="reviews"?"Customer reviews – ":v==="updates"?"Latest updates – ":"")+"Arpit Communication – Digital Seva Kendra, Mitrapur"}
 function go(v){location.hash=v==="home"?"":v;show(v)}
-function open_(i){var s=S[i],c=C[s[0]];$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop";$("dl").innerHTML=s[4].map(function(k){return "<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
+function open_(i){var s=S[i],c=C[s[0]],od=document.documentElement.lang==="or";$("dc").textContent=c[0];$("dc").style.color=c[2];$("dt").textContent=s[2];$("dd").textContent=s[3];$("dpr").textContent=od?(P[s[2]]?"ଆମ ଦର: "+P[s[2]]+". ସରକାରୀ ଫିସ୍ ଥିଲେ ଅଲଗା ଦେବାକୁ ପଡ଼ିବ।":"ଆମ ଦର: ଦୋକାନରେ ପଚାରନ୍ତୁ"):(P[s[2]]?"Our charge: "+P[s[2]]+". Government fees, if any, are paid separately.":"Our charge: ask at the shop");$("dl").innerHTML=s[4].map(function(k){return "<li>"+D[k]+"</li>"}).join("");$("dw").href="https://wa.me/917077630139?text="+encodeURIComponent("Hello, I need help with: "+s[2]);$("dp").hidden=i!==19;$("dlg").showModal()}
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");var pb=e.target.closest("[data-pay]");if(pb){$("pnote").value="Print "+pb.dataset.pay;upd();go("pay");return}
 if(g){if($("dlg").open)$("dlg").close();go(g.dataset.go);return}var c=e.target.closest("[data-i]");if(c){open_(+c.dataset.i);return}var h=e.target.closest("[data-c]");if(h){cat=h.dataset.c;chips();list()}});
 $("dx").onclick=function(){$("dlg").close()};
@@ -976,7 +976,7 @@ chips();list();show(location.hash.slice(1));
  }
  function updateProgress(){
   const boxes=[...list.querySelectorAll("input[type=checkbox]")],done=boxes.filter(x=>x.checked).length;
-  progress.textContent=done+" of "+boxes.length+" documents ready · "+(boxes.length?Math.round(done/boxes.length*100):0)+"%";
+  progress.textContent=document.documentElement.lang==="or"?done+" / "+boxes.length+" ଟି ଡକ୍ୟୁମେଣ୍ଟ ପ୍ରସ୍ତୁତ · "+(boxes.length?Math.round(done/boxes.length*100):0)+"%":done+" of "+boxes.length+" documents ready · "+(boxes.length?Math.round(done/boxes.length*100):0)+"%";
  }
  select.addEventListener("change",function(){status.textContent="";draw();});
  list.addEventListener("change",updateProgress);
